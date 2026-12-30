@@ -1,0 +1,29 @@
+
+Thời gian	 
+Tuần học	 
+Phòng học	 
+Mã lớp	 
+Loại lớp	 
+Nhóm	 
+Mã HP	 
+Tên lớp	 
+Ghi chú	 
+Hình thức dạy	 
+Giảng viên	 
+Link Online	 
+Mã Code	 
+ 	 	 	767798	ĐA	Nhóm 1	IT5022	Nghiên cứu tốt nghiệp 2	CT Việt Nhật K68	Giảng dạy trực tiếp (Offline)	 		 
+Thứ 2,9h20 - 11h45	6,7,8,9,11,12,13,14,15,16	B1-203	171164	BT	TC	IT3323	Xây dựng chương trình dịch	**CNTT Việt Nhật K68-7S	Giảng dạy trực tiếp (Offline)	Phạm Đăng Hải		ta5bpf4
+Thứ 2,12h30 - 15h50	2-9,11-18	D9-501	171146	LT+BT	Nhóm 1	IT4409	Công nghệ Web và dịch vụ trực tuyến	**CNTT Việt Nhật K68-1C	Giảng dạy trực tiếp (Offline)	Nguyễn Tiến Thành	Link	185tsqk
+Thứ 3,6h45 - 10h5	2-9,11-18	D9-305	171202	LT+BT	Nhóm 1	IT4015	Nhập môn an toàn thông tin	**CNTT Việt Nhật K69-2S	Giảng dạy trực tiếp (Offline)	Nguyễn Linh Giang		 
+Thứ 3,10h15 - 11h45	2-9,11-18	B1-202	171152	BT	TC	IT4062	Thực hành Lập trình mạng	**CNTT Việt Nhật K68-5S	Giảng dạy trực tiếp (Offline)	Nguyễn Quốc Khánh		2r8cphi
+Thứ 3,12h30 - 14h0	2-9,11-18	B1-202	171152	BT	TC	IT4062	Thực hành Lập trình mạng	**CNTT Việt Nhật K68-5S	Giảng dạy trực tiếp (Offline)	Nguyễn Quốc Khánh		2r8cphi
+Thứ 4,8h25 - 10h5	2-9,11-18	D9-406	171176	BT	TC	JP2210	Tiếng Nhật 7	**CNTT Việt Nhật K68 -5S	Giảng dạy trực tiếp (Offline)	Vũ Thị Vân Anh		 
+Thứ 5,6h45 - 9h10	2,4,6,8,11,13,15,17	D6-306	175295	LT	TC	SSH1121	Kinh tế chính trị Mác - Lênin	Toàn trường-K69S	Giảng dạy trực tiếp (Offline)	Trịnh Huy Hồng	Link	ywc9mb7
+Thứ 5,6h45 - 9h10	3,5,7,9,12,14,16,18	D6-306	175298	BT	TC	SSH1121	Kinh tế chính trị Mác - Lênin	Toàn trường-K69S	Giảng dạy trực tiếp (Offline)	Trịnh Huy Hồng	Link	ywc9mb7
+Thứ 5,9h20 - 11h45	2,4,6,8,11,13,15,17	D6-407	175471	LT	TC	SSH1141	Lịch sử Đảng cộng sản Việt Nam	Toàn trường-K68S	Giảng dạy trực tiếp (Offline)	Hoàng Thị Lan	Link	ckqw545
+Thứ 5,9h20 - 11h45	3,5,7,9,12,14,16,18	D6-407	175472	BT	TC	SSH1141	Lịch sử Đảng cộng sản Việt Nam	Toàn trường-K68S	Giảng dạy trực tiếp (Offline)	Hoàng Thị Lan	Link	z2otffb
+Thứ 5,12h30 - 14h0	2-9,11-18	D9-501	171161	LT	TC	IT3323	Xây dựng chương trình dịch	**CNTT Việt Nhật K68-2C	Giảng dạy trực tiếp (Offline)	Nguyễn Thị Thu Hương		 
+Thứ 5,14h10 - 17h30	2-9,11-18	C7-205	171168	BT	TC	IT3382	Kỹ năng ITSS học bằng tiếng Nhật 2	**CNTT Việt Nhật K68-3C	Giảng dạy trực tiếp (Offline)	Nguyễn Hồng Hải		 
+Thứ 6,8h25 - 10h5	2-9,11-18	D9-406	171176	BT	TC	JP2210	Tiếng Nhật 7	**CNTT Việt Nhật K68 -5S	Giảng dạy trực tiếp (Offline)	Vũ Thị Vân Anh		 
+Thứ 6,12h30 - 15h50	2-9,11-18	C7-103	175787	LT+BT	TC	IT3190	Nhập môn Học máy và khai phá dữ liệu	Việt Pháp -K68C	Giảng dạy trực tiếp (Offline)	Trịnh Anh Phúc		k0lv5cr

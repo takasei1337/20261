@@ -1,0 +1,20 @@
+Program EXAMPLE6;
+Const c1 = 10;
+      c2 = 'a';
+Type t1 = Array(. 10 .) of Integer;
+Var v1 : Integer;
+    v2 : Array(. 10 .) of Array(. 10 .) of Integer;
+Function f(p1 : Integer; Var p2 : Char) : Integer;
+  Begin
+  End;
+Procedure p(v1 : Integer);
+  Const c1 = 'a';
+        c3 = 10;
+  Type t1 = Integer;
+       t2 = Array(. 10 .) of Integer;
+  Var v2 : Array(. 10 .) of Integer;
+      v3 : Char;
+  Begin
+  End;
+Begin
+End.

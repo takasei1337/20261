@@ -1,0 +1,27 @@
+PROGRAM TestA;
+VAR x, y, z : INTEGER;
+
+BEGIN
+  z := 0;
+  FOR x := 1 TO 10 DO
+    BEGIN
+      IF x = 3 THEN CONTINUE;
+      IF x = 8 THEN BREAK;
+      z := z + x;
+      CALL WRITEI(x);
+      CALL WRITELN;
+    END;
+
+  y := 0;
+  WHILE y < 5 DO
+    BEGIN
+      y := y + 1;
+      IF y = 2 THEN CONTINUE;
+      IF y = 4 THEN BREAK;
+      CALL WRITEI(y);
+      CALL WRITELN;
+    END;
+
+  CALL WRITEI(z);
+  CALL WRITELN;
+END.

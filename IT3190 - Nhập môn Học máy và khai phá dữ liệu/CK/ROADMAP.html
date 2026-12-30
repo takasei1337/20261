@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap Ôn Thi — IT3190 Nhập môn Học máy và khai phá dữ liệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f9f8;
+      --surface: #ffffff;
+      --surface-muted: #e8f3f1;
+      --ink: #13201e;
+      --ink-2: #445754;
+      --ink-3: #647975;
+      --border: #d7e7e4;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --done: #15803d;
+      --done-soft: #f0fdf4;
+      --done-border: #bbf7d0;
+      --exam: #b91c1c;
+      --exam-soft: #fef2f2;
+      --exam-border: #fecaca;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(19, 32, 30, 0.05);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; overflow-x: clip;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .hero {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    .code-pill {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.78rem;
+      font-weight: 600; color: var(--accent); background: var(--accent-soft);
+      border: 1px solid var(--accent-border); padding: 3px 10px; border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.86rem; color: var(--ink-2); }
+    .meta-row strong { color: var(--ink); }
+    .meta-row code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--surface-muted); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+
+    .hero-actions { display: flex; gap: 8px; align-items: center; }
+    .countdown {
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;
+      color: var(--exam); background: var(--exam-soft); border: 1px solid var(--exam-border);
+      padding: 7px 12px; border-radius: 8px; white-space: nowrap;
+    }
+    .btn {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-2); cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-muted); color: var(--ink); }
+
+    .progress-box { display: flex; align-items: center; gap: 14px; }
+    .progress-track { flex: 1; height: 10px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-text { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; color: var(--ink); min-width: 118px; text-align: right; }
+
+    .map-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+      margin-bottom: 26px; overflow-x: auto;
+    }
+    .section-label { font-size: 0.85rem; font-weight: 700; color: var(--ink-2); margin: 0 0 16px; }
+    .roadmap-strip {
+      display: grid; grid-template-columns: repeat(6, minmax(136px, 1fr));
+      gap: 10px; position: relative; padding-top: 6px;
+    }
+    .roadmap-strip::before {
+      content: ''; position: absolute; top: 22px; left: 40px; right: 40px;
+      height: 3px; background: var(--border); z-index: 0;
+    }
+    .node {
+      position: relative; z-index: 1; display: flex; flex-direction: column;
+      align-items: center; text-align: center; cursor: pointer; text-decoration: none; color: inherit;
+    }
+    .node-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--surface); border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--accent);
+      margin-bottom: 8px; transition: transform 0.15s ease;
+    }
+    .node:hover .node-dot { transform: scale(1.1); }
+    .node.is-done .node-dot { background: var(--done); border-color: var(--done); color: #fff; }
+    .node.is-exam .node-dot { background: var(--exam); border-color: var(--exam); color: #fff; }
+    .node.is-pause .node-dot { border-style: dashed; color: var(--ink-3); border-color: var(--ink-3); }
+    .node-date { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--ink); }
+    .node-title { font-size: 0.77rem; color: var(--ink-2); margin-top: 2px; line-height: 1.3; }
+    .node-stat { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-3); margin-top: 4px; }
+
+    .timeline { position: relative; padding-left: 30px; display: flex; flex-direction: column; gap: 16px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 10px; top: 14px; bottom: 14px;
+      width: 2px; background: var(--border);
+    }
+    .day-card {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .day-card::before {
+      content: ''; position: absolute; left: -26px; top: 22px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--surface); border: 3px solid var(--accent);
+    }
+    .day-card.all-done { border-color: var(--done-border); background: var(--done-soft); }
+    .day-card.all-done::before { background: var(--done); border-color: var(--done); }
+    .day-card.exam-day { border-color: var(--exam-border); background: var(--exam-soft); }
+    .day-card.exam-day::before { background: var(--exam); border-color: var(--exam); }
+    .day-card.pause-day { background: var(--surface-muted); border-style: dashed; }
+    .day-card.pause-day::before { border-color: var(--ink-3); }
+
+    .day-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .day-title { margin: 0; font-size: 1.02rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .day-badge {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 5px; background: var(--accent-soft); color: var(--accent);
+    }
+    .exam-day .day-badge { background: var(--exam); color: #fff; }
+    .day-time { font-size: 0.82rem; color: var(--ink-3); font-weight: 500; }
+
+    .task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .task-item { display: flex; align-items: flex-start; gap: 10px; }
+    .task-item input[type="checkbox"] {
+      margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent);
+      cursor: pointer; flex-shrink: 0;
+    }
+    .task-body { flex: 1; font-size: 0.92rem; color: var(--ink); }
+    .task-item.checked .task-body { color: var(--ink-3); text-decoration: line-through; }
+    .task-desc { display: block; font-size: 0.81rem; color: var(--ink-2); margin-top: 2px; text-decoration: none !important; }
+    .file-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 1px 7px; border-radius: 5px; text-decoration: none; margin-right: 4px;
+    }
+    .file-chip:hover { text-decoration: underline; }
+
+    @media print {
+      .hero-actions { display: none; }
+      body { background: #fff; }
+      .hero, .map-card, .day-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="code-pill">IT3190 · Tuần 19 · Phòng máy_TTMT</span>
+          <h1>Roadmap Ôn Thi — Nhập môn Học máy &amp; Khai phá dữ liệu</h1>
+          <div class="meta-row">
+            <span>Thi: <strong>17:30 Thứ Tư, 06/01/2027 (Kíp 5)</strong></span>
+            <span>Mã lớp QT: <code>175787</code></span>
+            <span>Mã lớp thi: <code>208146</code></span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <div class="countdown" id="countdown">Đang tính...</div>
+          <button class="btn" id="resetBtn" type="button">Đặt lại</button>
+          <button class="btn" onclick="window.print()" type="button">In</button>
+        </div>
+      </div>
+      <div class="progress-box">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">0 / 0 · 0%</div>
+      </div>
+    </header>
+
+    <section class="map-card">
+      <p class="section-label">Sơ đồ lộ trình 6 chặng (bấm vào từng chặng để nhảy nhanh)</p>
+      <div class="roadmap-strip" id="roadmapStrip"></div>
+    </section>
+
+    <main class="timeline" id="timeline"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'roadmap_it3190_v1';
+    const EXAM_ISO = '2027-01-06T17:30:00+07:00';
+
+    const DAYS = [
+      {
+        id: 'd1', shortDate: '31/12', label: 'Thứ Năm 31/12', shortTitle: 'Nền tảng, Đánh giá & Hồi quy', time: 'Chiều · ~3h',
+        tasks: [
+          { id: 'm1', text: 'Đọc nửa đầu Bản tóm tắt Ôn thi ML & DM (45 trang)', file: './01. Tóm tắt & Ôn tập/01 - Ôn thi ML & DM (45 trang - Đọc trước).pdf', fileName: 'Ôn thi ML & DM.pdf' },
+          { id: 'm2', text: 'Slide 01–02: Tổng quan ML/DM & Tiền xử lý dữ liệu', desc: 'Supervised/Unsupervised, Missing values, Min-Max vs Z-score, Outlier, PCA.', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/02 - Tiền xử lý dữ liệu.pdf', fileName: 'Slide 02' },
+          { id: 'm3', text: 'Slide 03: Đánh giá hiệu năng mô hình (CỰC HAY THI)', desc: 'Hold-out, k-fold CV, Bias-Variance, Confusion Matrix, Precision/Recall/F1, ROC/AUC, MSE/MAE/R².', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/03 - Đánh giá hiệu năng mô hình.pdf', fileName: 'Slide 03' },
+          { id: 'm4', text: 'Slide 04: Hồi quy tuyến tính', desc: 'MSE, Gradient Descent, Normal Equation, Regularization L1 (Lasso) vs L2 (Ridge).', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/04 - Hồi quy và Hồi quy tuyến tính.pdf', fileName: 'Slide 04' }
+        ]
+      },
+      {
+        id: 'd2', shortDate: '01/01', label: 'Thứ Sáu 01/01', shortTitle: 'Phân lớp cốt lõi', time: 'Chiều · ~3h',
+        tasks: [
+          { id: 'm5', text: 'Đọc nửa sau Bản tóm tắt Ôn thi ML & DM', file: './01. Tóm tắt & Ôn tập/01 - Ôn thi ML & DM (45 trang - Đọc trước).pdf', fileName: 'Ôn thi ML & DM.pdf' },
+          { id: 'm6', text: 'Slide 05: KNN (Láng giềng gần nhất)', desc: 'Khoảng cách Euclidean/Manhattan/Cosine, chọn k, tác động chuẩn hóa dữ liệu.', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/05 - Phân lớp và Láng giềng gần nhất (KNN).pdf', fileName: 'Slide 05' },
+          { id: 'm7', text: 'Slide 06: Học dựa trên xác suất (Naive Bayes & EM)', desc: 'Định lý Bayes, độc lập có điều kiện, Laplace smoothing, MLE vs MAP.', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/06 - Học dựa trên xác suất.pdf', fileName: 'Slide 06' },
+          { id: 'm8', text: 'Slide 07: Cây quyết định & Random Forest', desc: 'Tính tay Entropy, Information Gain, Gini Index; Pruning, Bagging vs Boosting.', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/07 - Cây quyết định (Decision Trees).pdf', fileName: 'Slide 07' },
+          { id: 'm9', text: 'Slide 08: Mạng nơ-ron nhân tạo (ANN)', desc: 'Perceptron, Sigmoid/ReLU/Softmax, Backpropagation, Learning rate.', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/08 - Mạng nơ-ron nhân tạo (ANN).pdf', fileName: 'Slide 08' }
+        ]
+      },
+      {
+        id: 'd3', shortDate: '02/01', label: 'Thứ Bảy 02/01', shortTitle: 'SVM, Phân cụm, Apriori & Đề 1', time: 'Chiều · ~3h',
+        tasks: [
+          { id: 'm10', text: 'Slide 09: Máy vector hỗ trợ (SVM)', desc: 'Margin, Support Vectors, Soft Margin (C), Kernel Trick (Linear/Poly/RBF).', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/09 - Máy vector hỗ trợ (SVM).pdf', fileName: 'Slide 09' },
+          { id: 'm11', text: 'Slide 10: Phân cụm (k-Means & HAC)', desc: 'Hội tụ k-Means, Elbow, nhạy khởi tạo/outlier; HAC Single/Complete/Average linkage.', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/10 - Phân cụm (k-Means & HAC).pdf', fileName: 'Slide 10' },
+          { id: 'm12', text: 'Slide 11: Phát hiện luật kết hợp (Apriori)', desc: 'Tính tay Support, Confidence, Lift, tính chất Apriori (downward closure).', file: './02. Slide tiếng Việt gọn (Thầy Nguyễn Nhật Quang)/11 - Phát hiện luật kết hợp.pdf', fileName: 'Slide 11' },
+          { id: 'm13', text: 'Làm Đề cuối kì 20211 (có lời giải chi tiết)', file: './03. Đề thi cuối kì (Đã lọc trùng)/01 - Đề cuối kì 20211 (có lời giải).pdf', fileName: 'Đề 20211' }
+        ]
+      },
+      {
+        id: 'd4', shortDate: '03/01', label: 'Chủ Nhật 03/01', shortTitle: 'Cày 3 đề Moodle & Note A4', time: 'Chiều · ~3h30',
+        tasks: [
+          { id: 'm14', text: 'Làm Đề cuối kì 20221 (41 trang — ảnh Moodle sát đề thi thật nhất)', file: './03. Đề thi cuối kì (Đã lọc trùng)/02 - Đề cuối kì 20221 (41 trang - ảnh Moodle).pdf', fileName: 'Đề 20221' },
+          { id: 'm15', text: 'Làm Đề cuối kì 20222', file: './03. Đề thi cuối kì (Đã lọc trùng)/03 - Đề cuối kì 20222.pdf', fileName: 'Đề 20222' },
+          { id: 'm16', text: 'Làm Đề thi cuối kì IT3190 (bổ sung)', file: './03. Đề thi cuối kì (Đã lọc trùng)/04 - Đề thi cuối kì IT3190 (bổ sung).pdf', fileName: 'Đề bổ sung' },
+          { id: 'm17', text: 'Chốt 1 tờ A4 "Công thức & Câu bẫy" (Metric, Entropy/Gini, Apriori, L1/L2, Bagging/Boosting)' }
+        ]
+      },
+      {
+        id: 'd5', shortDate: '04–05/01', label: '04/01 – 05/01 (Tạm nghỉ)', shortTitle: 'Nhường lịch IT3323 & SSH1141', time: 'Không cần học thêm', isPause: true,
+        tasks: [
+          { id: 'm18', text: 'Tạm gác IT3190 — dồn 100% lực thi IT3323 (sáng 05/01) và SSH1141 (sáng 06/01)' }
+        ]
+      },
+      {
+        id: 'd6', shortDate: '06/01', label: 'Thứ Tư 06/01 — NGÀY THI', shortTitle: 'Tổng duyệt 7h → THI 17:30', time: '09:30–16:30 → THI 17:30', isExam: true,
+        tasks: [
+          { id: 'm19', text: '10:00 – 12:00: Đọc lại tờ A4 công thức + Note IT3190 các chỗ hay quên', file: './01. Tóm tắt & Ôn tập/02 - Note IT3190 kì 20221 (Trương Văn Hiển).pdf', fileName: 'Note IT3190' },
+          { id: 'm20', text: '13:30 – 16:30: Chạy lại nhanh đáp án cả 4 đề trong 03. Đề thi cuối kì (ưu tiên 20221 & 20222)' },
+          { id: 'm21', text: '17:15: Có mặt tại Phòng máy_TTMT · 17:30 Thi IT3190 (Mã lớp thi 208146)' }
+        ]
+      }
+    ];
+
+    let checked = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function updateCountdown() {
+      const diff = new Date(EXAM_ISO) - new Date();
+      const el = document.getElementById('countdown');
+      if (diff <= 0) { el.textContent = 'Đã đến giờ thi!'; return; }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      el.textContent = d > 0 ? `Còn ${d} ngày ${h} giờ` : `Còn ${h} giờ`;
+    }
+
+    function render() {
+      const allTasks = DAYS.flatMap(d => d.tasks);
+      const doneCount = allTasks.filter(t => checked[t.id]).length;
+      const pct = Math.round((doneCount / allTasks.length) * 100);
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${doneCount} / ${allTasks.length} · ${pct}%`;
+
+      document.getElementById('roadmapStrip').innerHTML = DAYS.map((d, idx) => {
+        const dc = d.tasks.filter(t => checked[t.id]).length;
+        const isDone = dc === d.tasks.length;
+        return `
+          <a class="node ${isDone ? 'is-done' : ''} ${d.isExam ? 'is-exam' : ''} ${d.isPause ? 'is-pause' : ''}" href="#${d.id}">
+            <div class="node-dot">${isDone ? '✓' : (d.isExam ? '★' : (d.isPause ? '⏸' : idx + 1))}</div>
+            <div class="node-date">${d.shortDate}</div>
+            <div class="node-title">${d.shortTitle}</div>
+            <div class="node-stat">${dc}/${d.tasks.length}</div>
+          </a>
+        `;
+      }).join('');
+
+      document.getElementById('timeline').innerHTML = DAYS.map(d => {
+        const dc = d.tasks.filter(t => checked[t.id]).length;
+        const allDone = dc === d.tasks.length;
+        return `
+          <section class="day-card ${allDone ? 'all-done' : ''} ${d.isExam ? 'exam-day' : ''} ${d.isPause ? 'pause-day' : ''}" id="${d.id}">
+            <div class="day-head">
+              <h2 class="day-title">
+                <span class="day-badge">${d.shortDate}</span>
+                ${d.label} — ${d.shortTitle}
+              </h2>
+              <span class="day-time">${d.time} · ${dc}/${d.tasks.length}</span>
+            </div>
+            <ul class="task-list">
+              ${d.tasks.map(t => `
+                <li class="task-item ${checked[t.id] ? 'checked' : ''}">
+                  <input type="checkbox" id="${t.id}" ${checked[t.id] ? 'checked' : ''} />
+                  <label class="task-body" for="${t.id}">
+                    ${t.file ? `<a class="file-chip" href="${encodeURI(t.file)}" target="_blank">${t.fileName}</a>` : ''}
+                    ${t.text}
+                    ${t.desc ? `<span class="task-desc">${t.desc}</span>` : ''}
+                  </label>
+                </li>
+              `).join('')}
+            </ul>
+          </section>
+        `;
+      }).join('');
+
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          checked[cb.id] = cb.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+          render();
+        });
+      });
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      checked = {};
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    });
+
+    updateCountdown();
+    render();
+  </script>
+</body>
+</html>

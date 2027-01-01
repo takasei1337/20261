@@ -102,9 +102,9 @@ Information Gain có xu hướng thiên vị các thuộc tính định danh có
 
 #### Câu 6
 
-**B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i - \mathbf{m}_{z_i}\|^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
+**B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \lVert \mathbf{x}_i - \mathbf{m}_{z_i} \rVert^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
 
-K-means tối ưu hàm mục tiêu không lồi (độ méo / trung bình bình phương khoảng cách tới tâm cụm $J = \frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i - \mathbf{m}_{z_i}\|^2$) nên dễ rơi vào cực tiểu cục bộ tùy thuộc điểm khởi tạo. Khi chạy 50 lần khởi tạo ngẫu nhiên độc lập, ta chọn nghiệm cho giá trị hàm mục tiêu nhỏ nhất.
+K-means tối ưu hàm mục tiêu không lồi (độ méo / trung bình bình phương khoảng cách tới tâm cụm $J = \frac{1}{N} \sum_{i=1}^N \lVert \mathbf{x}_i - \mathbf{m}_{z_i} \rVert^2$) nên dễ rơi vào cực tiểu cục bộ tùy thuộc điểm khởi tạo. Khi chạy 50 lần khởi tạo ngẫu nhiên độc lập, ta chọn nghiệm cho giá trị hàm mục tiêu nhỏ nhất.
 
 #### Câu 7
 
@@ -127,7 +127,7 @@ Phương pháp bình phương tối thiểu (Ordinary Least Squares) tìm véct�
 - **A (SAI):** Nếu không có vector hỗ trợ nào thì mọi nhân tử Lagrange $\alpha_i = 0 \implies \mathbf{w} = \sum_i \alpha_i y_i \mathbf{x}_i = \mathbf{0}$, không tạo thành siêu phẳng phân tách hợp lệ (với dữ liệu có cả 2 lớp luôn có ít nhất 2 vector hỗ trợ).
 - **B (Đúng):** Trong soft-margin SVM, $C$ điều chỉnh độ rộng lề và mức phạt sai số; giảm $C$ thường làm lề rộng hơn và tăng số vector hỗ trợ.
 - **C (Đúng) và E (SAI):** Số lượng vector hỗ trợ $N_{\text{SV}}$ thỏa mãn $2 \le N_{\text{SV}} \le m$ và trong soft-margin SVM mọi điểm nằm trong lề hoặc bị phân loại sai đều là vector hỗ trợ, nên khi kích thước tập học $m$ tăng thì $N_{\text{SV}}$ phụ thuộc vào $m$ (tăng tuyến tính theo $m$ nếu dữ liệu có nhiễu/chồng lấn). Do đó phát biểu **E** ("độc lập với $m$") là **SAI**. *(Lưu ý: PDF khoanh C thay vì E là không chính xác.)*
-- **D (SAI):** Giả sử $(\mathbf{w}, b)$ dự đoán sai toàn bộ $m$ mẫu huấn luyện, tức $y_i(\mathbf{w}^T\mathbf{x}_i + b) < 0 \implies \xi_i > 1$ với mọi $i$. Khi đó giá trị hàm mục tiêu $\frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn nghiêm ngặt nghiệm tầm thường $(\mathbf{0}, 0, \mathbf{1})$ có giá trị $Cm$ (và lớn hơn cả nghiệm đảo dấu $(-\mathbf{w}, -b)$). Do đó SVM tối ưu không thể phân loại sai toàn bộ tập huấn luyện.
+- **D (SAI):** Giả sử $(\mathbf{w}, b)$ dự đoán sai toàn bộ $m$ mẫu huấn luyện, tức $y_i(\mathbf{w}^T\mathbf{x}_i + b) < 0 \implies \xi_i > 1$ với mọi $i$. Khi đó giá trị hàm mục tiêu $\frac{1}{2}\lVert \mathbf{w} \rVert^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn nghiêm ngặt nghiệm tầm thường $(\mathbf{0}, 0, \mathbf{1})$ có giá trị $Cm$ (và lớn hơn cả nghiệm đảo dấu $(-\mathbf{w}, -b)$). Do đó SVM tối ưu không thể phân loại sai toàn bộ tập huấn luyện.
 
 #### Câu 10
 
@@ -174,7 +174,7 @@ Lỗi huấn luyện thấp nhưng lỗi kiểm thử trên dữ liệu mới ca
 
 Trong hồi quy Ridge:
 
-- Khi $\lambda \to +\infty$, thành phần phạt $\lambda \|\mathbf{w}\|_2^2$ chi phối buộc $\mathbf{w}^* \to \mathbf{0}$, mô hình quá đơn giản nên có xu hướng **underfitting** (**A đúng**).
+- Khi $\lambda \to +\infty$, thành phần phạt $\lambda \lVert \mathbf{w} \rVert_2^2$ chi phối buộc $\mathbf{w}^{\ast} \to \mathbf{0}$, mô hình quá đơn giản nên có xu hướng **underfitting** (**A đúng**).
 - Khi $\lambda \to 0$, thành phần điều chuẩn biến mất, mô hình quay về bình phương tối thiểu không điều chuẩn nên dễ bị **overfitting** (**E đúng**).
 
 #### Câu 16
@@ -200,7 +200,7 @@ Tính khoảng cách Euclid $d = \sqrt{(x_1 - 1)^2 + (x_2 - 1)^2}$ từ điểm 
 | $(1, -1)$ | $c_2$ | $4$ | $2$ | Có (hạng 6–7) |
 | $(2, 3)$ | $c_1$ | $5$ | $\sqrt{5} \approx 2{,}236$ | Không (hạng 8) |
 
-Trong 7 láng giềng gần nhất có **4 điểm lớp $c_2$** và **3 điểm lớp $c_1$**. Theo biểu quyết đa số, nhãn dự đoán là **$c_2$**.
+Trong 7 láng giềng gần nhất có **4 điểm lớp $c_2$** và **3 điểm lớp $c_1$**. Theo biểu quyết đa số, nhãn dự đoán là $\mathbf{c_2}$.
 
 #### Câu 18
 
@@ -297,22 +297,22 @@ Rời rạc hóa dữ liệu (data discretization) là kỹ thuật tiền xử 
 
 #### Câu 32
 
-**B.** $\{i1, i2, i4\}$
+**B.** $\lbrace i1, i2, i4 \rbrace$
 
 Với ngưỡng `support count` $= 6$:
 
-- Các 2-itemsets thường xuyên ($L_2$): $\{i1, i2\}$ (6), $\{i1, i3\}$ (7), $\{i2, i3\}$ (6), $\{i2, i4\}$ (9), $\{i3, i4\}$ (6).
-- 2-itemset **không thường xuyên**: $\{i1, i4\}$ (count $= 4 < 6$).
+- Các 2-itemsets thường xuyên ($L_2$): $\lbrace i1, i2 \rbrace$ (6), $\lbrace i1, i3 \rbrace$ (7), $\lbrace i2, i3 \rbrace$ (6), $\lbrace i2, i4 \rbrace$ (9), $\lbrace i3, i4 \rbrace$ (6).
+- 2-itemset **không thường xuyên**: $\lbrace i1, i4 \rbrace$ (count $= 4 < 6$).
 
 Theo tính chất Apriori (anti-monotonicity), mọi tập cha chứa tập không thường xuyên thì chắc chắn không thường xuyên:
 
-- $\{i1, i2, i4\}$ chứa tập con $\{i1, i4\}$ không thường xuyên $\implies$ **chắc chắn không phải tập mục thường xuyên** (**B**).
-- $\{i2, i3, i4\}$ có cả 3 tập con cỡ 2 ($\{i2,i3\}, \{i2,i4\}, \{i3,i4\}$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
-- $\{i1, i2, i3\}$ có cả 3 tập con cỡ 2 ($\{i1,i2\}, \{i1,i3\}, \{i2,i3\}$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
+- $\lbrace i1, i2, i4 \rbrace$ chứa tập con $\lbrace i1, i4 \rbrace$ không thường xuyên $\implies$ **chắc chắn không phải tập mục thường xuyên** (**B**).
+- $\lbrace i2, i3, i4 \rbrace$ có cả 3 tập con cỡ 2 ($\lbrace i2,i3 \rbrace, \lbrace i2,i4 \rbrace, \lbrace i3,i4 \rbrace$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
+- $\lbrace i1, i2, i3 \rbrace$ có cả 3 tập con cỡ 2 ($\lbrace i1,i2 \rbrace, \lbrace i1,i3 \rbrace, \lbrace i2,i3 \rbrace$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
 
 #### Câu 33
 
-**C.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
+**C.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
 
 Phương pháp bình phương tối thiểu (OLS) cực tiểu hóa tổng bình phương sai số giữa giá trị thực $y_i$ và giá trị dự đoán $f(\mathbf{x}_i)$. (A là hồi quy Ridge có thêm điều chuẩn $L_2$; B thiếu bình phương nên sai số âm dương triệt tiêu và hàm không có cực tiểu hữu hạn).
 
@@ -332,7 +332,7 @@ Xét một mạng nơ-ron nhiều tầng (MLP) có hàm kích hoạt phi tuyến
 
 **B.** giảm khả năng overfitting
 
-Trong hàm mục tiêu $\|\mathbf{w}\|^2 + C\sum_i \xi_i$, tham số $C$ đóng vai trò nghịch đảo của hệ số điều chuẩn ($\lambda \propto 1/C$): giảm $C$ giúp tăng trọng số của thành phần cực đại hóa lề $\|\mathbf{w}\|^2$ (cho lề **rộng hơn**, nên D sai), tăng mức độ điều chuẩn và do đó **giảm khả năng overfitting** (**B**, đối lập trực tiếp với A).
+Trong hàm mục tiêu $\lVert \mathbf{w} \rVert^2 + C\sum_i \xi_i$, tham số $C$ đóng vai trò nghịch đảo của hệ số điều chuẩn ($\lambda \propto 1/C$): giảm $C$ giúp tăng trọng số của thành phần cực đại hóa lề $\lVert \mathbf{w} \rVert^2$ (cho lề **rộng hơn**, nên D sai), tăng mức độ điều chuẩn và do đó **giảm khả năng overfitting** (**B**, đối lập trực tiếp với A).
 
 > *Ghi chú chuyên môn:* Trong đề gốc Moodle, câu này đặt ở dạng chọn 1 đáp án (`Select one`), tuy nhiên về mặt toán học việc giảm $C$ đồng thời làm nghiệm đối ngẫu bị chặn bởi $0 \le \alpha_i \le C$ nên cũng khiến mô hình **ít nhạy cảm hơn với ngoại lai (C)**. Nếu buộc chọn 1 đáp án duy nhất, chọn **B** là đáp án chuẩn trọng tâm (cặp đối lập trực tiếp với A).
 
@@ -500,20 +500,35 @@ Trong hard-margin SVM cho dữ liệu phân tách tuyến tính, mọi điểm t
 Tập dữ liệu có $N = 10$ mẫu gồm $6$ mẫu `Yes` và $4$ mẫu `No`.
 
 - Entropy của tập gốc $S$:
-  $$H(S) = -\frac{6}{10}\log_2\frac{6}{10} - \frac{4}{10}\log_2\frac{4}{10} \approx 0.9710$$
+
+$$
+H(S) = -\frac{6}{10}\log_2\frac{6}{10} - \frac{4}{10}\log_2\frac{4}{10} \approx 0.9710
+$$
 
 - Xét thuộc tính **Age**:
   - `Young` ($4$ mẫu: $2$ Yes, $2$ No): $H = 1.0000$
   - `Medium` ($2$ mẫu: $2$ Yes, $0$ No): $H = 0.0000$
   - `Old` ($4$ mẫu: $2$ Yes, $2$ No): $H = 1.0000$
-  $$H(S \mid \text{Age}) = \frac{4}{10}\cdot 1 + \frac{2}{10}\cdot 0 + \frac{4}{10}\cdot 1 = 0.8000$$
-  $$\text{IG}(\text{Age}) = H(S) - H(S \mid \text{Age}) \approx 0.9710 - 0.8000 = 0.1710$$
+
+$$
+H(S \mid \text{Age}) = \frac{4}{10}\cdot 1 + \frac{2}{10}\cdot 0 + \frac{4}{10}\cdot 1 = 0.8000
+$$
+
+$$
+\text{IG}(\text{Age}) = H(S) - H(S \mid \text{Age}) \approx 0.9710 - 0.8000 = 0.1710
+$$
 
 - Xét thuộc tính **Income**:
   - `High` ($5$ mẫu: $5$ Yes, $0$ No): $H = 0.0000$
   - `Low` ($5$ mẫu: $1$ Yes, $4$ No): $H = -\frac{1}{5}\log_2\frac{1}{5} - \frac{4}{5}\log_2\frac{4}{5} \approx 0.7219$
-  $$H(S \mid \text{Income}) = \frac{5}{10}\cdot 0 + \frac{5}{10}\cdot 0.7219 \approx 0.3610$$
-  $$\text{IG}(\text{Income}) = H(S) - H(S \mid \text{Income}) \approx 0.9710 - 0.3610 = 0.6100$$
+
+$$
+H(S \mid \text{Income}) = \frac{5}{10}\cdot 0 + \frac{5}{10}\cdot 0.7219 \approx 0.3610
+$$
+
+$$
+\text{IG}(\text{Income}) = H(S) - H(S \mid \text{Income}) \approx 0.9710 - 0.3610 = 0.6100
+$$
 
 Vì $\text{IG}(\text{Income}) \approx 0.6100 > \text{IG}(\text{Age}) \approx 0.1710$, ID3 chọn **Income** làm thuộc tính kiểm tra tại nút gốc.
 
@@ -523,7 +538,7 @@ Vì $\text{IG}(\text{Income}) \approx 0.6100 > \text{IG}(\text{Age}) \approx 0.1
 
 Đề hỏi các phát biểu **SAI**:
 
-- **A (SAI):** K-means **có** sử dụng hàm lỗi/mục tiêu là tổng bình phương khoảng cách nội cụm $\sum_{k=1}^K \sum_{x \in C_k} \|x - \mu_k\|^2$, và vẫn có thể bị quá khớp khi chọn số cụm $K$ quá lớn (chẳng hạn $K = n$ cho lỗi huấn luyện bằng $0$).
+- **A (SAI):** K-means **có** sử dụng hàm lỗi/mục tiêu là tổng bình phương khoảng cách nội cụm $\sum_{k=1}^K \sum_{x \in C_k} \lVert x - \mu_k \rVert^2$, và vẫn có thể bị quá khớp khi chọn số cụm $K$ quá lớn (chẳng hạn $K = n$ cho lỗi huấn luyện bằng $0$).
 - **B (ĐÚNG):** K-means nhạy cảm với khởi tạo tâm cụm ban đầu nên các lần chạy khác nhau có thể hội tụ tới cực tiểu địa phương khác nhau.
 - **C (ĐÚNG):** Độ đo khoảng cách ảnh hưởng trực tiếp tới việc gán điểm vào cụm và hình dạng cụm thu được.
 - **D (ĐÚNG):** Khi tăng $K$, các tâm cụm chia nhỏ không gian tốt hơn nên lỗi huấn luyện (SSE) giảm dần.
@@ -542,7 +557,7 @@ Giảm chiều dữ liệu (PCA, SVD, chọn lọc đặc trưng...) thường �
 Đề hỏi các phát biểu **SAI** với SVM tuyến tính trên tập huấn luyện kích thước $m$:
 
 - **A (SAI):** Số lượng vector hỗ trợ **không** độc lập với kích thước tập huấn luyện $m$; luôn có $\#\text{SV} \le m$, và đặc biệt trong soft-margin SVM với dữ liệu không phân tách hoàn toàn, số vector hỗ trợ có xu hướng tăng theo $m$ (tỉ lệ với số mẫu nằm trong hoặc vi phạm lề).
-- **B (SAI):** Bộ phân loại SVM tối ưu không thể dự đoán sai toàn bộ tập huấn luyện. Nếu $(w, b)$ dự đoán sai mọi mẫu thì $\xi_i > 1$ với mọi $i$, dẫn tới hàm mục tiêu $\|w\|^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn hẳn nghiệm tầm thường $w = 0, b = 0$ (có giá trị mục tiêu bằng $Cm$), mâu thuẫn tính tối ưu.
+- **B (SAI):** Bộ phân loại SVM tối ưu không thể dự đoán sai toàn bộ tập huấn luyện. Nếu $(w, b)$ dự đoán sai mọi mẫu thì $\xi_i > 1$ với mọi $i$, dẫn tới hàm mục tiêu $\lVert w \rVert^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn hẳn nghiệm tầm thường $w = 0, b = 0$ (có giá trị mục tiêu bằng $Cm$), mâu thuẫn tính tối ưu.
 - **C (ĐÚNG):** Số lượng vector hỗ trợ phụ thuộc vào $m$ (và phân bố các mẫu gần lề).
 - **D (ĐÚNG):** Hằng số phạt $C$ điều chỉnh độ rộng lề và mức độ cho phép vi phạm lề, nên ảnh hưởng trực tiếp đến số lượng vector hỗ trợ.
 - **E (SAI):** Nếu không có vector hỗ trợ nào ($\alpha_i = 0, \forall i$) thì $w = \sum_{i=1}^m \alpha_i y_i x_i = 0$; khi đó với tập dữ liệu có đủ 2 lớp và $C > 0$, chắc chắn tồn tại mẫu có $\xi_i > 0$ kéo theo $\alpha_i = C > 0$ (mâu thuẫn). Do đó luôn tồn tại ít nhất 2 vector hỗ trợ.
@@ -606,7 +621,10 @@ Từ ma trận nhầm lẫn:
 - Tổng số mẫu: $N = 6954 + 46 + 412 + 2588 = 10000$
 
 Độ chính xác (*Accuracy*) là tỷ lệ số mẫu dự đoán đúng (nằm trên đường chéo chính) trên tổng số mẫu:
-$$\text{Accuracy} = \frac{TP + TN}{N} = \frac{6954 + 2588}{10000} = \frac{9542}{10000} = 0.9542 \text{ (hay } 95.42\%\text{)}$$
+
+$$
+\text{Accuracy} = \frac{TP + TN}{N} = \frac{6954 + 2588}{10000} = \frac{9542}{10000} = 0.9542 \text{ (hay } 95.42\%\text{)}
+$$
 
 #### Câu 27
 
@@ -618,8 +636,8 @@ Thuật toán Apriori kinh điển chỉ xét sự **có mặt hay không** (d�
 
 **A. giảm khả năng overfitting** hoặc **B. ít nhạy cảm với ngoại lai (outliers)** *(cả hai đều đúng về mặt lý thuyết; dấu tích tay trong ảnh chọn **B**)*
 
-Trong hàm mục tiêu $\min \|w\|^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát mức phạt cho các mẫu vi phạm lề:
-- Khi **giảm $C$**, mức phạt vi phạm lề giảm xuống, mô hình ưu tiên tối thiểu hóa $\|w\|^2$ để mở rộng lề (do đó C *"lề nhỏ hơn"* và D *"tăng khả năng overfitting"* đều **sai**).
+Trong hàm mục tiêu $\min \lVert w \rVert^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát mức phạt cho các mẫu vi phạm lề:
+- Khi **giảm $C$**, mức phạt vi phạm lề giảm xuống, mô hình ưu tiên tối thiểu hóa $\lVert w \rVert^2$ để mở rộng lề (do đó C *"lề nhỏ hơn"* và D *"tăng khả năng overfitting"* đều **sai**).
 - Lề rộng hơn và chấp nhận nhiều sai số/vi phạm lề hơn giúp mô hình có độ điều chuẩn mạnh hơn (**giảm khả năng overfitting — A đúng**) đồng thời không bị kéo lệch bởi các điểm nhiễu/ngoại lai (**ít nhạy cảm với ngoại lai — B đúng**).
 
 *(Ghi chú: Đề Moodle gốc để dạng chọn 1 đáp án nhưng đồng thời xuất hiện cả hai hệ quả đúng A và B; nếu đối chiếu theo dấu tích trong ảnh chụp thì chọn B.)*
@@ -759,8 +777,12 @@ Với tập dữ liệu mất cân bằng nghiêm trọng (99,9% là spam, chỉ
 **Đáp án: A**
 
 Đề yêu cầu chọn phát biểu **SAI** về hàm mất mát có điều chuẩn $L_2$ (hồi quy Ridge):
-$$L_\lambda = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2, \quad \lambda \ge 0$$
-- **A SAI:** Khi thêm thành phần phạt $\lambda \|\mathbf{w}\|_2^2$ ($\lambda > 0$), nghiệm Ridge $\hat{\mathbf{w}}_\lambda = (X^T X + \lambda I)^{-1} X^T \mathbf{y}$ bị co về 0, sinh ra độ chệch (*bias*) và làm **tăng** sai số bình phương trên tập huấn luyện so với nghiệm OLS — tức $\lambda$ **không** bảo toàn chất lượng khớp tối ưu của nghiệm OLS (trừ trường hợp tầm thường $\lambda = 0$ không có điều chuẩn).
+
+$$
+L_\lambda = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2, \quad \lambda \ge 0
+$$
+
+- **A SAI:** Khi thêm thành phần phạt $\lambda \lVert \mathbf{w} \rVert_2^2$ ($\lambda > 0$), nghiệm Ridge $\hat{\mathbf{w}}_\lambda = (X^T X + \lambda I)^{-1} X^T \mathbf{y}$ bị co về 0, sinh ra độ chệch (*bias*) và làm **tăng** sai số bình phương trên tập huấn luyện so với nghiệm OLS — tức $\lambda$ **không** bảo toàn chất lượng khớp tối ưu của nghiệm OLS (trừ trường hợp tầm thường $\lambda = 0$ không có điều chuẩn).
 - **B đúng:** Điều chuẩn $L_2$ phạt các trọng số lớn, giúp giảm phương sai và chống quá khớp (*overfitting*).
 - **C đúng:** Hệ số $\lambda$ kiểm soát trực tiếp đánh đổi độ chệch – phương sai (*bias–variance trade-off*), nên đóng vai trò trung tâm đối với khả năng tổng quát hóa của $f(x)$.
 
@@ -801,7 +823,10 @@ Khoảng cách Manhattan $d(\mathbf{x}, \mathbf{y}) = \sum_{i=1}^n |x_i - y_i|$ 
 **Đáp án: E (5)**
 
 Khoảng cách Euclid giữa $X(1, 7)$ và $Y(4, 3)$ là:
-$$d(X, Y) = \sqrt{(1 - 4)^2 + (7 - 3)^2} = \sqrt{(-3)^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$$
+
+$$
+d(X, Y) = \sqrt{(1 - 4)^2 + (7 - 3)^2} = \sqrt{(-3)^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5
+$$
 
 #### Câu 23
 **Đáp án: A (A and B)**
@@ -826,7 +851,7 @@ Tính bình phương khoảng cách Euclid $d^2 = (x_1 - 1)^2 + (x_2 - 1)^2$ t�
 | 7 | $(1, -1)$ | $c_2$ | $4$ | $2{,}00$ | Có |
 | 8 | $(2, 3)$ | $c_1$ | $5$ | $\sqrt{5} \approx 2{,}24$ | Không |
 
-Trong **7 láng giềng gần nhất** (không có tranh chấp khoảng cách ở ranh giới thứ 7 vì $4 < 5$), có **4 điểm thuộc lớp $c_2$** và **3 điểm thuộc lớp $c_1$**. Theo bầu chọn đa số, điểm $(1, 1)$ thuộc lớp **$c_2$**.
+Trong **7 láng giềng gần nhất** (không có tranh chấp khoảng cách ở ranh giới thứ 7 vì $4 < 5$), có **4 điểm thuộc lớp $c_2$** và **3 điểm thuộc lớp $c_1$**. Theo bầu chọn đa số, điểm $(1, 1)$ thuộc lớp $\mathbf{c_2}$.
 
 #### Câu 25
 **Đáp án: A, D** *(chọn nhiều đáp án)*
@@ -944,7 +969,7 @@ Dữ liệu: $A = (0, 2)$, $B = (0, 1)$, $C = (1, 0)$. Tâm khởi tạo: $\mu_1
   - $A(0, 2)$: $d(A, \mu_1) = 0 < d(A, \mu_2) = 1 \implies A \in C_1$.
   - $B(0, 1)$: $d(B, \mu_2) = 0 < d(B, \mu_1) = 1 \implies B \in C_2$.
   - $C(1, 0)$: $d(C, \mu_1) = \sqrt{1^2 + (-2)^2} = \sqrt{5} \approx 2{,}24$, còn $d(C, \mu_2) = \sqrt{1^2 + (-1)^2} = \sqrt{2} \approx 1{,}41 \implies C \in C_2$.
-  - Ta được $C_1 = \{A\}$, $C_2 = \{B, C\}$.
+  - Ta được $C_1 = \lbrace A \rbrace$, $C_2 = \lbrace B, C \rbrace$.
 - **Vòng lặp 1 – Cập nhật tâm:**
   - $\mu_1^{(1)} = A = (0, 2)$.
   - $\mu_2^{(1)} = \frac{B + C}{2} = \left(\frac{0 + 1}{2},\, \frac{1 + 0}{2}\right) = (0{,}5;\; 0{,}5)$ (trung điểm của $BC$).
@@ -959,15 +984,15 @@ Phân cụm không đổi nên thuật toán hội tụ tại **$A$ và trung đ
 **Đáp án: B** *(trong các phương án hiển thị; phương án ở giữa bị che ở đầu trang 13)*
 
 - **A sai:** K-means không yêu cầu số chiều không gian đặc trưng phải nhỏ hơn hoặc bằng số mẫu (thuật toán vẫn chạy bình thường khi số chiều lớn hơn số mẫu, ví dụ dữ liệu văn bản).
-- **B đúng:** Với số cụm $K$ cho trước, K-means tối thiểu hóa phương sai nội cụm / tổng bình phương khoảng cách trong cụm (*within-cluster variance*): $\sum_{k=1}^K \sum_{x \in C_k} \|x - \mu_k\|^2$ (hội tụ đến cực tiểu địa phương).
+- **B đúng:** Với số cụm $K$ cho trước, K-means tối thiểu hóa phương sai nội cụm / tổng bình phương khoảng cách trong cụm (*within-cluster variance*): $\sum_{k=1}^K \sum_{x \in C_k} \lVert x - \mu_k \rVert^2$ (hội tụ đến cực tiểu địa phương).
 
 #### Câu 42
 **Đáp án: A**
 
 Tâm cụm mới trong K-means là trung bình cộng tọa độ các điểm thuộc cụm đó:
-- Cụm $C_1 = \{(0, 6), (6, 0)\}$: $\mu_1 = \left(\frac{0 + 6}{2},\, \frac{6 + 0}{2}\right) = (3, 3)$.
-- Cụm $C_2 = \{(2, 2), (4, 4), (6, 6)\}$: $\mu_2 = \left(\frac{2 + 4 + 6}{3},\, \frac{2 + 4 + 6}{3}\right) = (4, 4)$.
-- Cụm $C_3 = \{(5, 5), (7, 7)\}$: $\mu_3 = \left(\frac{5 + 7}{2},\, \frac{5 + 7}{2}\right) = (6, 6)$.
+- Cụm $C_1 = \lbrace (0, 6), (6, 0) \rbrace$: $\mu_1 = \left(\frac{0 + 6}{2},\, \frac{6 + 0}{2}\right) = (3, 3)$.
+- Cụm $C_2 = \lbrace (2, 2), (4, 4), (6, 6) \rbrace$: $\mu_2 = \left(\frac{2 + 4 + 6}{3},\, \frac{2 + 4 + 6}{3}\right) = (4, 4)$.
+- Cụm $C_3 = \lbrace (5, 5), (7, 7) \rbrace$: $\mu_3 = \left(\frac{5 + 7}{2},\, \frac{5 + 7}{2}\right) = (6, 6)$.
 
 #### Câu 43
 **Đáp án: A, D** *(chọn nhiều đáp án)*
@@ -1113,13 +1138,13 @@ Theo lý thuyết học cây quyết định (giáo trình Tom Mitchell & bài g
 
 **Đáp án: A, C**
 
-Đề yêu cầu chọn các phát biểu **SAI** về hàm hồi quy tuyến tính $f^*(x)$ đạt lỗi thực nghiệm bằng $0$:
+Đề yêu cầu chọn các phát biểu **SAI** về hàm hồi quy tuyến tính $f^{\ast}(x)$ đạt lỗi thực nghiệm bằng $0$:
 
-- **A (SAI):** Lỗi thực nghiệm bằng $0$ không đảm bảo khả năng tổng quát hoá cao nhất trong lớp hàm tuyến tính. Khi dữ liệu ít hoặc có nhiễu trong không gian nhiều chiều, $f^*(x)$ khớp sát nhiễu sẽ tổng quát hoá kém hơn một hàm tuyến tính có hiệu chỉnh (như Ridge) dù hàm hiệu chỉnh có lỗi thực nghiệm lớn hơn $0$.
+- **A (SAI):** Lỗi thực nghiệm bằng $0$ không đảm bảo khả năng tổng quát hoá cao nhất trong lớp hàm tuyến tính. Khi dữ liệu ít hoặc có nhiễu trong không gian nhiều chiều, $f^{\ast}(x)$ khớp sát nhiễu sẽ tổng quát hoá kém hơn một hàm tuyến tính có hiệu chỉnh (như Ridge) dù hàm hiệu chỉnh có lỗi thực nghiệm lớn hơn $0$.
 - **B (ĐÚNG):** Mô hình tuyến tính vẫn có thể bị quá khớp (ví dụ khi số chiều đặc trưng lớn so với số mẫu huấn luyện hoặc dữ liệu có nhiễu).
-- **C (SAI):** Kém khớp (underfitting) xảy ra khi mô hình không xấp xỉ tốt tập huấn luyện (lỗi huấn luyện cao). Vì $f^*(x)$ đạt lỗi thực nghiệm nhỏ nhất có thể là $0$, nó không thể bị kém khớp.
-- **D (ĐÚNG):** Nếu dữ liệu thực sự tuân theo quan hệ tuyến tính không nhiễu (hoặc ít nhiễu, đủ mẫu), $f^*(x)$ sẽ có khả năng tổng quát hoá cao.
-- **E (ĐÚNG):** Nếu $f^*(x)$ bị quá khớp vào nhiễu trên tập huấn luyện nhỏ, khả năng tổng quát hoá trên dữ liệu mới có thể rất tệ.
+- **C (SAI):** Kém khớp (underfitting) xảy ra khi mô hình không xấp xỉ tốt tập huấn luyện (lỗi huấn luyện cao). Vì $f^{\ast}(x)$ đạt lỗi thực nghiệm nhỏ nhất có thể là $0$, nó không thể bị kém khớp.
+- **D (ĐÚNG):** Nếu dữ liệu thực sự tuân theo quan hệ tuyến tính không nhiễu (hoặc ít nhiễu, đủ mẫu), $f^{\ast}(x)$ sẽ có khả năng tổng quát hoá cao.
+- **E (ĐÚNG):** Nếu $f^{\ast}(x)$ bị quá khớp vào nhiễu trên tập huấn luyện nhỏ, khả năng tổng quát hoá trên dữ liệu mới có thể rất tệ.
 
 #### Câu 2
 
@@ -1145,7 +1170,7 @@ Theo lý thuyết học cây quyết định (giáo trình Tom Mitchell & bài g
 Đề yêu cầu chọn các phát biểu **SAI** về K-means:
 
 - **A (ĐÚNG):** Khi tăng số cụm $K$, tổng bình phương khoảng cách nội cụm (hàm lỗi huấn luyện/WCSS) có xu hướng giảm và bằng $0$ khi $K = N$.
-- **B (SAI):** K-means có tối ưu một hàm mục tiêu/hàm lỗi rõ ràng là tổng bình phương khoảng cách từ các điểm tới tâm cụm $\sum_{k=1}^K \sum_{x \in C_k} \|x - \mu_k\|^2$, và có thể bị quá khớp khi $K$ quá lớn.
+- **B (SAI):** K-means có tối ưu một hàm mục tiêu/hàm lỗi rõ ràng là tổng bình phương khoảng cách từ các điểm tới tâm cụm $\sum_{k=1}^K \sum_{x \in C_k} \lVert x - \mu_k \rVert^2$, và có thể bị quá khớp khi $K$ quá lớn.
 - **C (SAI):** Tăng số cụm $K$ làm tăng độ phức tạp mô hình (dẫn tới nguy cơ quá khớp), không phải kém khớp (kém khớp xảy ra khi $K$ quá nhỏ).
 - **D, E (ĐÚNG):** Kết quả K-means phụ thuộc vào độ đo khoảng cách và vào khởi tạo tâm cụm ban đầu (do chỉ hội tụ tới cực tiểu địa phương).
 
@@ -1214,7 +1239,7 @@ Khi dự đoán nhãn cho một ví dụ mới trên cây quyết định, ta b�
 
 **Đáp án: B**
 
-Trong hàm mục tiêu $\|w\|^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát mức phạt đối với các điểm vi phạm lề ($\xi_i > 0$). Khi $C$ càng lớn (ở đây lớn nhất là $C = 100$), mô hình phạt rất nặng các lỗi huấn luyện và thu hẹp lề để phân loại đúng cả các điểm nhiễu, làm tăng mạnh nguy cơ **quá khớp (overfitting)**.
+Trong hàm mục tiêu $\lVert w \rVert^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát mức phạt đối với các điểm vi phạm lề ($\xi_i > 0$). Khi $C$ càng lớn (ở đây lớn nhất là $C = 100$), mô hình phạt rất nặng các lỗi huấn luyện và thu hẹp lề để phân loại đúng cả các điểm nhiễu, làm tăng mạnh nguy cơ **quá khớp (overfitting)**.
 
 #### Câu 15
 
@@ -1222,7 +1247,9 @@ Trong hàm mục tiêu $\|w\|^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát m�
 
 Khoảng cách Euclidean giữa $X(1, 7)$ và $Y(4, 3)$ là:
 
-$$d(X, Y) = \sqrt{(1 - 4)^2 + (7 - 3)^2} = \sqrt{(-3)^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$$
+$$
+d(X, Y) = \sqrt{(1 - 4)^2 + (7 - 3)^2} = \sqrt{(-3)^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5
+$$
 
 #### Câu 16
 
@@ -1264,7 +1291,7 @@ Các phương pháp xử lý khuyết dữ liệu (missing value) kinh điển g
 
 Nguyên lý cực đại hoá khả năng (Maximum Likelihood Estimation — MLE) được sử dụng cho hai mục đích chính trong mô hình xác suất:
 
-- **D (Đúng):** **Học mô hình (ước lượng tham số)** từ tập huấn luyện $\mathcal{D}$ bằng cách tìm $\theta^* = \arg\max_\theta P(\mathcal{D} \mid \theta)$.
+- **D (Đúng):** **Học mô hình (ước lượng tham số)** từ tập huấn luyện $\mathcal{D}$ bằng cách tìm $\theta^{\ast} = \arg\max_\theta P(\mathcal{D} \mid \theta)$.
 - **A (Đúng):** **Suy diễn hoặc phán đoán** cho một quan sát mới $x$ theo quy tắc khả năng cực đại $\hat{y} = \arg\max_y P(x \mid y)$ (khi không dùng phân phối tiên nghiệm hoặc tiên nghiệm đều).
 - Các phương án B, C, E không phải vai trò của MLE.
 
@@ -1298,9 +1325,11 @@ K-means là một thuật toán phân cụm thuộc nhóm **học không giám s
 
 **Đáp án: B**
 
-Phương pháp bình phương tối thiểu thường (Ordinary Least Squares — OLS) tìm véctơ trọng số $\mathbf{w}^*$ tối thiểu hoá tổng bình phương sai số giữa giá trị thực $y_i$ và giá trị dự đoán $\hat{y}_i = w_0 + w_1 x_{i1} + \dots + w_n x_{in}$:
+Phương pháp bình phương tối thiểu thường (Ordinary Least Squares — OLS) tìm véctơ trọng số $\mathbf{w}^{\ast}$ tối thiểu hoá tổng bình phương sai số giữa giá trị thực $y_i$ và giá trị dự đoán $\hat{y}_i = w_0 + w_1 x_{i1} + \dots + w_n x_{in}$:
 
-$$\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M \left(y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in}\right)^2$$
+$$
+\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M \left(y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in}\right)^2
+$$
 
 (Phương án A thiếu bình phương nên sai số âm/dương triệt tiêu nhau; phương án C có thêm số hạng hiệu chỉnh $L_2$ là hồi quy Ridge.)
 
@@ -1329,7 +1358,9 @@ Tiền xử lý dữ liệu (loại bỏ nhiễu/ngoại lai, giảm chiều, r�
 
 Tập huấn luyện $S$ có $10$ mẫu gồm $6$ `Yes` và $4$ `No`:
 
-$$H(S) = -\frac{6}{10}\log_2\frac{6}{10} - \frac{4}{10}\log_2\frac{4}{10} \approx 0.9710$$
+$$
+H(S) = -\frac{6}{10}\log_2\frac{6}{10} - \frac{4}{10}\log_2\frac{4}{10} \approx 0.9710
+$$
 
 - **Với thuộc tính `Age`:**
   - `Young` ($4$ mẫu: $2$ `Yes`, $2$ `No`): $H = 1.0$
@@ -1420,7 +1451,7 @@ Khởi tạo 2 tâm cụm: $\mu_1^{(0)} = A = (0; 2)$ và $\mu_2^{(0)} = B = (0;
   - $A(0; 2)$: $d(A, \mu_1) = 0 < d(A, \mu_2) = 1 \Rightarrow A \in C_1$.
   - $B(0; 1)$: $d(B, \mu_1) = 1 > d(B, \mu_2) = 0 \Rightarrow B \in C_2$.
   - $C(1; 0)$: $d(C, \mu_1) = \sqrt{1^2 + (-2)^2} = \sqrt{5} \approx 2.236 > d(C, \mu_2) = \sqrt{1^2 + (-1)^2} = \sqrt{2} \approx 1.414 \Rightarrow C \in C_2$.
-  - Thu được $C_1 = \{A\}$ và $C_2 = \{B, C\}$.
+  - Thu được $C_1 = \lbrace A \rbrace$ và $C_2 = \lbrace B, C \rbrace$.
 - Cập nhật tâm cụm:
   - $\mu_1^{(1)} = A = (0; 2)$.
   - $\mu_2^{(1)} = \dfrac{B + C}{2} = \left(\dfrac{0 + 1}{2}; \dfrac{1 + 0}{2}\right) = (0.5; 0.5)$ (trung điểm $BC$).
@@ -1466,17 +1497,32 @@ Các cụm không đổi nên thuật toán hội tụ với hai tâm cụm là 
 **Đáp án: `0.074`**
 
 Tập giá trị thuộc tính gồm $N = 10$ mẫu:
-$$\{1.75,\ 1.71,\ 1.68,\ 1.72,\ 1.77,\ 1.74,\ 1.80,\ 1.85,\ 1.65,\ 1.91\}$$
+
+$$
+\lbrace 1.75,\ 1.71,\ 1.68,\ 1.72,\ 1.77,\ 1.74,\ 1.80,\ 1.85,\ 1.65,\ 1.91 \rbrace
+$$
 
 Với giả thiết thuộc tính tuân theo phân bố chuẩn $N(\mu, \sigma)$, ước lượng tối ưu theo phương pháp hợp lý cực đại (**MLE — Maximum Likelihood Estimation**) là:
-$$\hat{\mu}_{\text{MLE}} = \frac{1}{N}\sum_{i=1}^{N} x_i = \frac{17.58}{10} = 1.758$$
+
+$$
+\hat{\mu}_{\text{MLE}} = \frac{1}{N}\sum_{i=1}^{N} x_i = \frac{17.58}{10} = 1.758
+$$
 
 Tổng bình phương sai lệch:
-$$\sum_{i=1}^{10} (x_i - \hat{\mu})^2 = 0.05536$$
+
+$$
+\sum_{i=1}^{10} (x_i - \hat{\mu})^2 = 0.05536
+$$
 
 Phương sai và độ lệch chuẩn tối ưu theo MLE (chia cho $N = 10$):
-$$\hat{\sigma}^2_{\text{MLE}} = \frac{1}{10} \sum_{i=1}^{10} (x_i - 1.758)^2 = \frac{0.05536}{10} = 0.005536$$
-$$\hat{\sigma}_{\text{MLE}} = \sqrt{0.005536} \approx 0.074404 \approx \mathbf{0.074}$$
+
+$$
+\hat{\sigma}^2_{\text{MLE}} = \frac{1}{10} \sum_{i=1}^{10} (x_i - 1.758)^2 = \frac{0.05536}{10} = 0.005536
+$$
+
+$$
+\hat{\sigma}_{\text{MLE}} = \sqrt{0.005536} \approx 0.074404 \approx \mathbf{0.074}
+$$
 
 > **Phân biệt MLE ($\frac{1}{N}$) và độ lệch chuẩn mẫu hiệu chỉnh ($\frac{1}{N-1}$):** Khi đề yêu cầu *"ước lượng tham số tối ưu"* cho phân bố chuẩn $N(\mu, \sigma)$ trong học máy, ta tối đa hóa hàm hợp lý $\mathcal{L}(\mu, \sigma)$, dẫn đến mẫu số $N$ ($\hat{\sigma}_{\text{MLE}} \approx 0.074$). Nếu dùng công thức phương sai mẫu không chệch (unbiased sample variance, chia $N - 1 = 9$) thì $s = \sqrt{0.05536 / 9} \approx 0.0784 \approx 0.078$.
 
@@ -1485,15 +1531,21 @@ $$\hat{\sigma}_{\text{MLE}} = \sqrt{0.005536} \approx 0.074404 \approx \mathbf{0
 #### Câu 2
 **Đáp án: D ($w_0 \in [-1, -0.5];\ w_1 \in [0.7, 0.8]$)**
 
-Với $N = 6$ điểm dữ liệu $(x_i, y_i) \in \{(1, -2), (1.02, -0.17), (3, 1.61), (-2.5, -2), (1.44, 0.1), (5, 3.36)\}$:
+Với $N = 6$ điểm dữ liệu $(x_i, y_i) \in \lbrace (1, -2), (1.02, -0.17), (3, 1.61), (-2.5, -2), (1.44, 0.1), (5, 3.36) \rbrace$:
 - $\sum x_i = 8.96 \implies \bar{x} = \frac{8.96}{6} \approx 1.493333$
 - $\sum y_i = 0.90 \implies \bar{y} = \frac{0.90}{6} = 0.15$
 - $S_{xx} = \sum (x_i - \bar{x})^2 \approx 30.983733$
 - $S_{xy} = \sum (x_i - \bar{x})(y_i - \bar{y}) \approx 23.256600$
 
 Nghiệm bình phương tối thiểu (OLS):
-$$w_1 = \frac{S_{xy}}{S_{xx}} \approx \frac{23.256600}{30.983733} \approx 0.750607$$
-$$w_0 = \bar{y} - w_1 \bar{x} \approx 0.15 - 0.750607 \times 1.493333 \approx -0.970906$$
+
+$$
+w_1 = \frac{S_{xy}}{S_{xx}} \approx \frac{23.256600}{30.983733} \approx 0.750607
+$$
+
+$$
+w_0 = \bar{y} - w_1 \bar{x} \approx 0.15 - 0.750607 \times 1.493333 \approx -0.970906
+$$
 
 Kiểm tra các khoảng giá trị:
 - $w_0 \approx -0.971 \in [-1, -0.5]$ và $w_1 \approx 0.751 \in [0.7, 0.8]$ $\implies$ chỉ có phương án **D** thỏa mãn đồng thời cả hai khoảng (phương án **C** có $w_0 \notin [-0.7, -0.65]$ và $w_1 \notin [0.69, 0.75]$).
@@ -1520,7 +1572,11 @@ Một cây quyết định đơn lẻ (đặc biệt khi mọc sâu) có phươn
 **Đáp án: C (Hàm khoảng cách Manhattan được dùng cho các biến (thuộc tính) kiểu liên tục)**
 
 Khoảng cách Manhattan giữa hai vector $\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$ được định nghĩa là:
-$$d_1(\mathbf{x}, \mathbf{y}) = \sum_{i=1}^{d} |x_i - y_i| \ge 0$$
+
+$$
+d_1(\mathbf{x}, \mathbf{y}) = \sum_{i=1}^{d} |x_i - y_i| \ge 0
+$$
+
 - Dùng cho các thuộc tính dạng số / liên tục (và vẫn dùng được cho số nguyên), **không** dùng trực tiếp cho biến định danh (nominal/categorical) vì biến định danh không có thứ tự hay phép trừ có nghĩa.
 - Giá trị khoảng cách luôn không âm ($\ge 0$).
 
@@ -1557,9 +1613,9 @@ Tính khoảng cách Manhattan $d_1(x, z) = |x_1 - 1.70| + |x_2 - 1.75|$ từ t�
 
 | STT | Điểm dữ liệu | Nhãn | Khoảng cách Manhattan đến $z = [1.70, 1.75]$ |
 | :---: | :---: | :---: | :---: |
-| 4 | $[1.72, 1.71]$ | $+1$ | $|1.72 - 1.70| + |1.71 - 1.75| = 0.02 + 0.04 = \mathbf{0.06}$ |
-| 9 | $[1.65, 1.76]$ | $-1$ | $|1.65 - 1.70| + |1.76 - 1.75| = 0.05 + 0.01 = \mathbf{0.06}$ |
-| 2 | $[1.71, 1.68]$ | $+1$ | $|1.71 - 1.70| + |1.68 - 1.75| = 0.01 + 0.07 = \mathbf{0.08}$ |
+| 4 | $[1.72, 1.71]$ | $+1$ | $\lvert 1.72 - 1.70 \rvert + \lvert 1.71 - 1.75 \rvert = 0.02 + 0.04 = \mathbf{0.06}$ |
+| 9 | $[1.65, 1.76]$ | $-1$ | $\lvert 1.65 - 1.70 \rvert + \lvert 1.76 - 1.75 \rvert = 0.05 + 0.01 = \mathbf{0.06}$ |
+| 2 | $[1.71, 1.68]$ | $+1$ | $\lvert 1.71 - 1.70 \rvert + \lvert 1.68 - 1.75 \rvert = 0.01 + 0.07 = \mathbf{0.08}$ |
 | 1 | $[1.75, 1.80]$ | $+1$ | $0.05 + 0.05 = 0.10$ |
 | 3 | $[1.68, 1.85]$ | $+1$ | $0.02 + 0.10 = 0.12$ |
 | 5 | $[1.77, 1.68]$ | $+1$ | $0.07 + 0.07 = 0.14$ |
@@ -1568,7 +1624,7 @@ Tính khoảng cách Manhattan $d_1(x, z) = |x_1 - 1.70| + |x_2 - 1.75|$ từ t�
 | 10 | $[1.91, 1.65]$ | $-1$ | $0.21 + 0.10 = 0.31$ |
 | 8 | $[1.85, 1.50]$ | $-1$ | $0.15 + 0.25 = 0.40$ |
 
-Với $K = 3$, 3 láng giềng gần nhất có nhãn lần lượt là $\{+1, -1, +1\}$. Theo biểu quyết đa số (2 phiếu $+1$, 1 phiếu $-1$), nhãn dự đoán là **`+1`**.
+Với $K = 3$, 3 láng giềng gần nhất có nhãn lần lượt là $\lbrace +1, -1, +1 \rbrace$. Theo biểu quyết đa số (2 phiếu $+1$, 1 phiếu $-1$), nhãn dự đoán là **`+1`**.
 
 ---
 
@@ -1591,7 +1647,10 @@ Học máy (Machine Learning) cung cấp các thuật toán học từ dữ li�
 5. $(1.80,\ N),\ (1.85,\ N),\ (1.91,\ N)$
 
 Các điểm đổi nhãn (4 ngưỡng cắt):
-$$t_1 = \frac{1.65 + 1.68}{2} = 1.665, \quad t_2 = \frac{1.72 + 1.74}{2} = 1.73, \quad t_3 = \frac{1.74 + 1.75}{2} = 1.745, \quad t_4 = \frac{1.77 + 1.80}{2} = 1.785$$
+
+$$
+t_1 = \frac{1.65 + 1.68}{2} = 1.665, \quad t_2 = \frac{1.72 + 1.74}{2} = 1.73, \quad t_3 = \frac{1.74 + 1.75}{2} = 1.745, \quad t_4 = \frac{1.77 + 1.80}{2} = 1.785
+$$
 
 4 ngưỡng cắt chia miền giá trị thành **5 khoảng rời rạc**, tương ứng **5 giá trị định danh**.
 
@@ -1610,7 +1669,10 @@ Cả Cây quyết định (Decision Tree, ví dụ CART) và Rừng ngẫu nhiê
 *(Khác với lựa chọn D của sinh viên trong PDF.)*
 
 Quy trình chuẩn để khám phá tri thức từ dữ liệu (KDD / CRISP-DM / quy trình học máy) phải đi theo đúng trình tự nhân quả:
-$$\text{Thu thập dữ liệu} \rightarrow \text{Tiền xử lý dữ liệu} \rightarrow \text{Mô hình hoá} \rightarrow \text{Đánh giá kết quả}$$
+
+$$
+\text{Thu thập dữ liệu} \rightarrow \text{Tiền xử lý dữ liệu} \rightarrow \text{Mô hình hoá} \rightarrow \text{Đánh giá kết quả}
+$$
 
 Phương án **D** đặt *"đánh giá kết quả"* trước *"mô hình hoá"* là ngược quy trình vì chưa xây dựng mô hình thì chưa có kết quả để đánh giá.
 
@@ -1696,26 +1758,46 @@ Ma trận nhầm lẫn (Confusion Matrix) thống kê các giá trị $TP, FP, T
 #### Câu 24
 **Đáp án: `7.110`** *(hoặc `7.11`)*
 
-Với tập dữ liệu $D = \{(3, 4), (4, 3), (1, 2), (5, 1)\}$, $f(x) = mx + n$, $\lambda = 0.4$.
+Với tập dữ liệu $D = \lbrace (3, 4), (4, 3), (1, 2), (5, 1) \rbrace$, $f(x) = mx + n$, $\lambda = 0.4$.
 
 Theo quy ước bài giảng IT3190, hàm mục tiêu Ridge Regression gồm tổng bình phương lỗi cộng đại lượng hiệu chỉnh $\ell_2$ trên toàn bộ vector tham số $\mathbf{w} = [m, n]^T$:
-$$L(m, n) = \sum_{i=1}^{4} (m x_i + n - y_i)^2 + \lambda (m^2 + n^2)$$
 
-Ta có ma trận thiết kế $X = \begin{pmatrix} 3 & 1 \\ 4 & 1 \\ 1 & 1 \\ 5 & 1 \end{pmatrix}$, $\mathbf{y} = \begin{pmatrix} 4 \\ 3 \\ 2 \\ 1 \end{pmatrix}$:
+$$
+L(m, n) = \sum_{i=1}^{4} (m x_i + n - y_i)^2 + \lambda (m^2 + n^2)
+$$
+
+Ta có ma trận thiết kế $X$ và vector $\mathbf{y}$:
+
+```math
+X = \begin{pmatrix} 3 & 1 \\ 4 & 1 \\ 1 & 1 \\ 5 & 1 \end{pmatrix}, \qquad \mathbf{y} = \begin{pmatrix} 4 \\ 3 \\ 2 \\ 1 \end{pmatrix}
+```
+
 - $\sum x_i^2 = 9 + 16 + 1 + 25 = 51$, $\sum x_i = 13$, $N = 4$
 - $\sum x_i y_i = 12 + 12 + 2 + 5 = 31$, $\sum y_i = 10$, $\sum y_i^2 = 30$
 
-Hệ phương trình chuẩn $(X^T X + \lambda I)\mathbf{w}^* = X^T \mathbf{y}$:
-$$\begin{pmatrix} 51.4 & 13 \\ 13 & 4.4 \end{pmatrix} \begin{pmatrix} m^* \\ n^* \end{pmatrix} = \begin{pmatrix} 31 \\ 10 \end{pmatrix}$$
+Hệ phương trình chuẩn $(X^T X + \lambda I)\mathbf{w}^{\ast} = X^T \mathbf{y}$:
+
+```math
+\begin{pmatrix} 51.4 & 13 \\ 13 & 4.4 \end{pmatrix} \begin{pmatrix} m^{\ast} \\ n^{\ast} \end{pmatrix} = \begin{pmatrix} 31 \\ 10 \end{pmatrix}
+```
 
 Định thức $\Delta = 51.4 \times 4.4 - 13^2 = 226.16 - 169 = 57.16 = \frac{1429}{25}$:
-$$m^* = \frac{31 \times 4.4 - 13 \times 10}{57.16} = \frac{6.4}{57.16} = \frac{160}{1429} \approx 0.111966$$
-$$n^* = \frac{51.4 \times 10 - 13 \times 31}{57.16} = \frac{111}{57.16} = \frac{2775}{1429} \approx 1.941917$$
+
+$$
+m^{\ast} = \frac{31 \times 4.4 - 13 \times 10}{57.16} = \frac{6.4}{57.16} = \frac{160}{1429} \approx 0.111966
+$$
+
+$$
+n^{\ast} = \frac{51.4 \times 10 - 13 \times 31}{57.16} = \frac{111}{57.16} = \frac{2775}{1429} \approx 1.941917
+$$
 
 Giá trị nhỏ nhất của hàm mục tiêu (gồm cả đại lượng hiệu chỉnh):
-$$L(m^*, n^*) = \underbrace{\sum_{i=1}^{4} (m^* x_i + n^* - y_i)^2}_{\approx 5.596435} + \underbrace{0.4(m^{*2} + n^{*2})}_{\approx 1.513432} = \mathbf{y}^T \mathbf{y} - \mathbf{y}^T X \mathbf{w}^* = 30 - (31 m^* + 10 n^*) = \frac{10160}{1429} \approx 7.109867 \approx \mathbf{7.110}$$
 
-> **Ghi chú:** Nếu dùng quy ước không điều chuẩn hệ số tự do $n$ (chỉ cộng $\lambda m^2$), nghiệm sẽ là $m^* \approx -0.1639$, $n^* \approx 3.0328$ và $L \approx 4.754$. Tuy nhiên trong giáo trình/đề thi IT3190, công thức Ridge chuẩn được viết là $\|\mathbf{y} - X\mathbf{w}\|_2^2 + \lambda \|\mathbf{w}\|_2^2$ (điều chuẩn cả $m$ và $n$), cho kết quả chính xác là `7.110` (`7.11`).
+$$
+L(m^{\ast}, n^{\ast}) = \underbrace{\sum_{i=1}^{4} (m^{\ast} x_i + n^{\ast} - y_i)^2}_{\approx 5.596435} + \underbrace{0.4(m^{\ast 2} + n^{\ast 2})}_{\approx 1.513432} = \mathbf{y}^T \mathbf{y} - \mathbf{y}^T X \mathbf{w}^{\ast} = 30 - (31 m^{\ast} + 10 n^{\ast}) = \frac{10160}{1429} \approx 7.109867 \approx \mathbf{7.110}
+$$
+
+> **Ghi chú:** Nếu dùng quy ước không điều chuẩn hệ số tự do $n$ (chỉ cộng $\lambda m^2$), nghiệm sẽ là $m^{\ast} \approx -0.1639$, $n^{\ast} \approx 3.0328$ và $L \approx 4.754$. Tuy nhiên trong giáo trình/đề thi IT3190, công thức Ridge chuẩn được viết là $\lVert \mathbf{y} - X\mathbf{w} \rVert_2^2 + \lambda \lVert \mathbf{w} \rVert_2^2$ (điều chuẩn cả $m$ và $n$), cho kết quả chính xác là `7.110` (`7.11`).
 
 ---
 
@@ -1750,7 +1832,10 @@ Từ ma trận nhầm lẫn:
 - Tổng số mẫu: $N = 6954 + 46 + 412 + 2588 = 10000$
 
 Độ chính xác phân loại (Accuracy):
-$$\text{Accuracy} = \frac{TP + TN}{\text{Total}} = \frac{6954 + 2588}{10000} = 0.9542$$
+
+$$
+\text{Accuracy} = \frac{TP + TN}{\text{Total}} = \frac{6954 + 2588}{10000} = 0.9542
+$$
 
 ---
 
@@ -1792,17 +1877,26 @@ Hàm hồi quy $f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$ là tổ hợp tuyến 
 #### Câu 34
 **Đáp án: `4.743`**
 
-Tập dữ liệu $D = \{(5, 1), (3, 4), (4, 3), (1, 2)\}$ gồm $N = 4$ điểm với hàm dự đoán $f(x) = mx + n$.
+Tập dữ liệu $D = \lbrace (5, 1), (3, 4), (4, 3), (1, 2) \rbrace$ gồm $N = 4$ điểm với hàm dự đoán $f(x) = mx + n$.
 
 Ta có:
 - $\sum x_i = 13$, $\sum y_i = 10$, $\sum x_i^2 = 51$, $\sum x_i y_i = 31$
 
-Hệ phương trình chuẩn OLS $(X^T X)\mathbf{w}^* = X^T \mathbf{y}$:
-$$\begin{pmatrix} 51 & 13 \\ 13 & 4 \end{pmatrix} \begin{pmatrix} m^* \\ n^* \end{pmatrix} = \begin{pmatrix} 31 \\ 10 \end{pmatrix}$$
+Hệ phương trình chuẩn OLS $(X^T X)\mathbf{w}^{\ast} = X^T \mathbf{y}$:
+
+```math
+\begin{pmatrix} 51 & 13 \\ 13 & 4 \end{pmatrix} \begin{pmatrix} m^{\ast} \\ n^{\ast} \end{pmatrix} = \begin{pmatrix} 31 \\ 10 \end{pmatrix}
+```
 
 Định thức $\Delta = 51 \times 4 - 13^2 = 204 - 169 = 35$:
-$$m^* = \frac{31 \times 4 - 13 \times 10}{35} = -\frac{6}{35} \approx -0.171429$$
-$$n^* = \frac{51 \times 10 - 13 \times 31}{35} = \frac{107}{35} \approx 3.057143$$
+
+$$
+m^{\ast} = \frac{31 \times 4 - 13 \times 10}{35} = -\frac{6}{35} \approx -0.171429
+$$
+
+$$
+n^{\ast} = \frac{51 \times 10 - 13 \times 31}{35} = \frac{107}{35} \approx 3.057143
+$$
 
 Tính tổng bình phương lỗi nhỏ nhất trên $D$:
 - Tại $(5, 1)$: $(f(5) - 1)^2 = (2.2 - 1)^2 = 1.44$
@@ -1810,7 +1904,9 @@ Tính tổng bình phương lỗi nhỏ nhất trên $D$:
 - Tại $(4, 3)$: $(f(4) - 3)^2 = \left(\frac{83}{35} - 3\right)^2 = \left(-\frac{22}{35}\right)^2 \approx 0.395102$
 - Tại $(1, 2)$: $(f(1) - 2)^2 = \left(\frac{101}{35} - 2\right)^2 = \left(\frac{31}{35}\right)^2 \approx 0.784490$
 
-$$\text{SSE}_{\min} = \sum_{i=1}^{4} (m^* x_i + n^* - y_i)^2 = \frac{166}{35} \approx 4.742857 \approx \mathbf{4.743}$$
+$$
+\text{SSE}_{\min} = \sum_{i=1}^{4} (m^{\ast} x_i + n^{\ast} - y_i)^2 = \frac{166}{35} \approx 4.742857 \approx \mathbf{4.743}
+$$
 
 ---
 

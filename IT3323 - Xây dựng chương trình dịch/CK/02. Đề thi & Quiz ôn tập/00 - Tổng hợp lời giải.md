@@ -25,7 +25,7 @@
 
 | Câu | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Đáp án | D | A | B | A | C | B | A | D | {$} | D | B |
+| Đáp án | D | A | B | A | C | B | A | D | `{$}` | D | B |
 
 > Đây là lời giải tham khảo. Câu **2, 4, 6, 14** có kết quả khác lựa chọn đã tích trong PDF. Câu **18** có thể hiểu theo hai cách.
 

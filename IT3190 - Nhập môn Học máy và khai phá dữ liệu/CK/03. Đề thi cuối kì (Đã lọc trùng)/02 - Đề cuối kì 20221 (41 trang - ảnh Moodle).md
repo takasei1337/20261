@@ -323,7 +323,7 @@ Giả sử rằng chúng ta có một cơ sở dữ liệu trong đó mỗi giao
 
 *(Trang 39)*
 
-Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\|w\|^2 + C \sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
+Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\lVert w \rVert^2 + C \sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
 
 - **A.** giảm khả năng overfitting
 - **B.** ít nhạy cảm với ngoại lai (outliers)

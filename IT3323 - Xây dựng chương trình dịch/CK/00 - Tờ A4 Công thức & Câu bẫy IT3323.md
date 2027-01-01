@@ -85,53 +85,61 @@
 ### Bước 0: Biến đổi văn phạm trước khi kiểm tra LL(1)
 
 1. **Khử đệ quy trái trực tiếp:**
-   $$A \to A\alpha_1 \mid \dots \mid A\alpha_m \mid \beta_1 \mid \dots \mid \beta_n \quad \Longrightarrow \quad \begin{cases} A \to \beta_1 A' \mid \dots \mid \beta_n A' \\ A' \to \alpha_1 A' \mid \dots \mid \alpha_m A' \mid \varepsilon \end{cases}$$
+
+```math
+A \to A\alpha_1 \mid \dots \mid A\alpha_m \mid \beta_1 \mid \dots \mid \beta_n \quad \Longrightarrow \quad \begin{cases} A \to \beta_1 A' \mid \dots \mid \beta_n A' \\ A' \to \alpha_1 A' \mid \dots \mid \alpha_m A' \mid \varepsilon \end{cases}
+```
+
    *(Ví dụ kinh điển: $E \to E+T \mid T \implies E \to TE',\; E' \to +TE' \mid \varepsilon$.)*
 2. **Khử đệ quy trái gián tiếp:** Đánh thứ tự $A_1, \dots, A_n$. Với $i = 1 \dots n$: thay mọi $A_i \to A_j \gamma$ ($j < i$) bằng các sản xuất của $A_j$, sau đó khử đệ quy trái trực tiếp cho $A_i$.
 3. **Rút thừa số trái (Left Factoring):**
-   $$A \to \alpha\beta_1 \mid \alpha\beta_2 \mid \gamma \quad \Longrightarrow \quad A \to \alpha A' \mid \gamma, \quad A' \to \beta_1 \mid \beta_2$$
+
+$$
+A \to \alpha\beta_1 \mid \alpha\beta_2 \mid \gamma \quad \Longrightarrow \quad A \to \alpha A' \mid \gamma, \quad A' \to \beta_1 \mid \beta_2
+$$
+
    *(Trong KPL: `<Factor>` và `<AssignSt>` có tiền tố chung `TK_IDENT` nên vi phạm LL(1), thỏa LL(2), cần rút thừa số trái hoặc xem trước 2 token.)*
 
 ### Quy trình 3 bước tính `FIRST` và `FOLLOW`
 
 | Tập cần tính | Quy tắc giải tay (lặp đến khi không thêm được phần tử mới) |
 | :--- | :--- |
-| **`FIRST(X)`** | **1.** Nếu $X$ là ký hiệu kết thúc $\implies \text{FIRST}(X) = \{X\}$.<br>**2.** Nếu có $X \to \varepsilon \implies$ thêm $\varepsilon$ vào $\text{FIRST}(X)$.<br>**3.** Nếu $X \to Y_1 Y_2 \dots Y_k$: thêm $\text{FIRST}(Y_1) \setminus \{\varepsilon\}$; với $i = 1 \dots k-1$, nếu $\varepsilon \in \text{FIRST}(Y_1), \dots, \text{FIRST}(Y_i)$ thì thêm $\text{FIRST}(Y_{i+1}) \setminus \{\varepsilon\}$; nếu **mọi** $Y_1 \dots Y_k$ đều sinh $\varepsilon$ thì thêm $\varepsilon$. |
-| **`FOLLOW(A)`** | **1.** Với ký hiệu bắt đầu $S$: thêm `$` (EOF) vào $\text{FOLLOW}(S)$.<br>**2.** Với mọi sản xuất $B \to \alpha A \beta$: thêm $\text{FIRST}(\beta) \setminus \{\varepsilon\}$ vào $\text{FOLLOW}(A)$.<br>**3.** Với $B \to \alpha A$, **hoặc** $B \to \alpha A \beta$ mà $\varepsilon \in \text{FIRST}(\beta)$: thêm **toàn bộ $\text{FOLLOW}(B)$** vào $\text{FOLLOW}(A)$. |
+| **`FIRST(X)`** | **1.** Nếu $X$ là ký hiệu kết thúc $\implies \text{FIRST}(X) = \lbrace X \rbrace$.<br>**2.** Nếu có $X \to \varepsilon \implies$ thêm $\varepsilon$ vào $\text{FIRST}(X)$.<br>**3.** Nếu $X \to Y_1 Y_2 \dots Y_k$: thêm $\text{FIRST}(Y_1) \setminus \lbrace \varepsilon \rbrace$; với $i = 1 \dots k-1$, nếu $\varepsilon \in \text{FIRST}(Y_1), \dots, \text{FIRST}(Y_i)$ thì thêm $\text{FIRST}(Y_{i+1}) \setminus \lbrace \varepsilon \rbrace$; nếu **mọi** $Y_1 \dots Y_k$ đều sinh $\varepsilon$ thì thêm $\varepsilon$. |
+| **`FOLLOW(A)`** | **1.** Với ký hiệu bắt đầu $S$: thêm `$` (EOF) vào $\text{FOLLOW}(S)$.<br>**2.** Với mọi sản xuất $B \to \alpha A \beta$: thêm $\text{FIRST}(\beta) \setminus \lbrace \varepsilon \rbrace$ vào $\text{FOLLOW}(A)$.<br>**3.** Với $B \to \alpha A$, **hoặc** $B \to \alpha A \beta$ mà $\varepsilon \in \text{FIRST}(\beta)$: thêm **toàn bộ $\text{FOLLOW}(B)$** vào $\text{FOLLOW}(A)$. |
 
 > **Nhớ nhanh:** $\varepsilon$ **KHÔNG bao giờ** xuất hiện trong `FOLLOW`; ngược lại ký hiệu kết thúc băng `$` chỉ xuất hiện trong `FOLLOW` (không nằm trong `FIRST`).
 
 ### Ví dụ mẫu giải tay `FIRST` / `FOLLOW` / Bảng `LL(1)`
 
-Cho văn phạm: $E \to TE'$, $E' \to +TE' \mid \varepsilon$, $T \to FT'$, $T' \to *FT' \mid \varepsilon$, $F \to (E) \mid \text{id}$.
+Cho văn phạm: `E → TE'`, `E' → +TE' | ε`, `T → FT'`, `T' → *FT' | ε`, `F → (E) | id`.
 
 1. **Tính `FIRST`:**
-   - $\text{FIRST}(F) = \{ (, \text{id} \}$ $\implies \text{FIRST}(T) = \text{FIRST}(F) = \{ (, \text{id} \}$ $\implies \text{FIRST}(E) = \text{FIRST}(T) = \{ (, \text{id} \}$.
-   - $\text{FIRST}(E') = \{ +, \varepsilon \}$; $\text{FIRST}(T') = \{ *, \varepsilon \}$.
+   - `FIRST(F) = { (, id }` ⇒ `FIRST(T) = FIRST(F) = { (, id }` ⇒ `FIRST(E) = FIRST(T) = { (, id }`.
+   - `FIRST(E') = { +, ε }`; `FIRST(T') = { *, ε }`.
 2. **Tính `FOLLOW`:**
-   - $\text{FOLLOW}(E)$: $E$ là ký hiệu đầu $\to$ thêm `$`; từ $F \to (E)$ $\to$ thêm `)` $\implies \text{FOLLOW}(E) = \{ \$, ) \}$.
-   - $\text{FOLLOW}(E')$: từ $E \to TE'$ $\to$ nhận $\text{FOLLOW}(E) = \{ \$, ) \}$.
-   - $\text{FOLLOW}(T)$: từ $E \to TE'$ $\to$ nhận $\text{FIRST}(E') \setminus \{\varepsilon\} = \{+\}$; vì $\varepsilon \in \text{FIRST}(E')$ nên nhận thêm $\text{FOLLOW}(E) = \{\$, )\}$ $\implies \text{FOLLOW}(T) = \{ +, ), \$ \}$.
-   - $\text{FOLLOW}(T')$: từ $T \to FT'$ $\to$ nhận $\text{FOLLOW}(T) = \{ +, ), \$ \}$.
-   - $\text{FOLLOW}(F)$: từ $T \to FT'$ $\to$ nhận $(\text{FIRST}(T') \setminus \{\varepsilon\}) \cup \text{FOLLOW}(T) = \{ *, +, ), \$ \}$.
+   - `FOLLOW(E)`: `E` là ký hiệu đầu → thêm `$`; từ `F → (E)` → thêm `)` ⇒ `FOLLOW(E) = { $, ) }`.
+   - `FOLLOW(E')`: từ `E → TE'` → nhận `FOLLOW(E) = { $, ) }`.
+   - `FOLLOW(T)`: từ `E → TE'` → nhận `FIRST(E') \ {ε} = { + }`; vì `ε ∈ FIRST(E')` nên nhận thêm `FOLLOW(E) = { $, ) }` ⇒ `FOLLOW(T) = { +, ), $ }`.
+   - `FOLLOW(T')`: từ `T → FT'` → nhận `FOLLOW(T) = { +, ), $ }`.
+   - `FOLLOW(F)`: từ `T → FT'` → nhận `(FIRST(T') \ {ε}) ∪ FOLLOW(T) = { *, +, ), $ }`.
 3. **Điền bảng `M[A, a]`:**
    - Với $A \to \alpha$: điền $A \to \alpha$ vào $M[A, a]$ với mọi $a \in \text{FIRST}(\alpha)$.
    - Nếu $\varepsilon \in \text{FIRST}(\alpha)$: điền $A \to \alpha$ vào $M[A, b]$ với mọi $b \in \text{FOLLOW}(A)$ (kể cả cột `$`).
-   - Ô còn lại = **Lỗi**; $M[a, a] =$ **đẩy/khớp**; $M[\#, \$] =$ **nhận**. *(Hoạt động: đẩy vế phải vào stack theo **thứ tự ngược** để ký hiệu trái nhất nằm trên đỉnh stack!)*
+   - Ô còn lại = **Lỗi**; `M[a, a]` = **đẩy/khớp**; `M[#, $]` = **nhận**. *(Hoạt động: đẩy vế phải vào stack theo **thứ tự ngược** để ký hiệu trái nhất nằm trên đỉnh stack!)*
 
-| $M[A, a]$ | `id` | `+` | `*` | `(` | `)` | `$` |
+| `M[A, a]` | `id` | `+` | `*` | `(` | `)` | `$` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **$E$** | $E \to TE'$ | | | $E \to TE'$ | | |
-| **$E'$** | | $E' \to +TE'$ | | | $E' \to \varepsilon$ | $E' \to \varepsilon$ |
-| **$T$** | $T \to FT'$ | | | $T \to FT'$ | | |
-| **$T'$** | | $T' \to \varepsilon$ | $T' \to *FT'$ | | $T' \to \varepsilon$ | $T' \to \varepsilon$ |
-| **$F$** | $F \to \text{id}$ | | | $F \to (E)$ | | |
+| **E** | `E → TE'` | | | `E → TE'` | | |
+| **E'** | | `E' → +TE'` | | | `E' → ε` | `E' → ε` |
+| **T** | `T → FT'` | | | `T → FT'` | | |
+| **T'** | | `T' → ε` | `T' → *FT'` | | `T' → ε` | `T' → ε` |
+| **F** | `F → id` | | | `F → (E)` | | |
 
 ### Điều kiện `LL(1)` & Hệ cấp phân tích cú pháp
 
 - **Điều kiện cần và đủ `LL(1)`:** Với mọi tập sản xuất $A \to \alpha_1 \mid \alpha_2 \mid \dots \mid \alpha_n$:
   1. $\text{FIRST}(\alpha_i) \cap \text{FIRST}(\alpha_j) = \emptyset \quad (\forall i \neq j)$.
-  2. Nếu $\alpha_i \Rightarrow^* \varepsilon$ thì $\text{FIRST}(\alpha_j) \cap \text{FOLLOW}(A) = \emptyset \quad (\forall j \neq i)$ *(và có tối đa 1 nhánh sinh $\varepsilon$)*.
+  2. Nếu $\alpha_i \Rightarrow^{\ast} \varepsilon$ thì $\text{FIRST}(\alpha_j) \cap \text{FOLLOW}(A) = \emptyset \quad (\forall j \neq i)$ *(và có tối đa 1 nhánh sinh $\varepsilon$)*.
 - **Phân cấp:** $\text{LL(1)} \subset \text{LR(1)}$ và $\text{SLR(1)} \subset \text{LALR(1)} \subset \text{LR(1)}$.
   - Mọi văn phạm **có đệ quy trái** hoặc **nhập nhằng** đều **KHÔNG phải LL(k)**.
   - Mọi văn phạm **nhập nhằng** đều **KHÔNG phải LR(k)** (kể cả SLR, LALR).
@@ -192,7 +200,11 @@ Cho văn phạm: $E \to TE'$, $E' \to +TE' \mid \varepsilon$, $T \to FT'$, $T' \
   - Mảng 1 chiều (kích thước phần tử $w$ byte): $\text{addr}(A[i]) = \text{base} + (i - \text{low}) \cdot w$.
   - Mảng 2 chiều: $\text{addr}(A[i_1, i_2]) = \text{base} + \big((i_1 - \text{low}_1)\cdot n_2 + (i_2 - \text{low}_2)\big)\cdot w$ với $n_2 = \text{high}_2 - \text{low}_2 + 1$.
   - Mảng 3 chiều C-style `T X[D1][D2][D3]` (chỉ số từ 0):
-    $$\text{offset}(X[i][j][k]) = i \cdot (D_2 D_3 w) + j \cdot (D_3 w) + k \cdot w$$
+
+$$
+\text{offset}(X[i][j][k]) = i \cdot (D_2 D_3 w) + j \cdot (D_3 w) + k \cdot w
+$$
+
   - **Mẹo giải ngược từ công thức độ dời:** Cho `1024*i + 32*j + 4*k` với `int` ($w = 4$): đọc từ **phải sang trái** $\implies D_3 = 32 / 4 = 8$, $D_2 = 1024 / 32 = 32$, còn $D_1$ tùy ý $\implies$ khớp `int X[32][32][8]`.
 
 ### B. Sinh mã đích — Tổ chức bộ nhớ & Máy ngăn xếp KPL (Unit 12)
@@ -261,7 +273,7 @@ Một **Khối cơ sở (Basic Block)** là dãy lệnh liên tiếp chỉ vào 
 2. **⚠️ Bộ 4 vs Bộ 3 lưu mã 3 địa chỉ *(Đề 20221 · Câu 4)*:** `(op, arg1, arg2, result)` là **Bộ bốn (Quadruple)**, không phải bộ ba.
 3. **⚠️ Đếm khối cơ sở *(Đề 20221 · Câu 6)*:** Tính đủ 3 quy tắc Leader $\implies$ kết quả chuẩn là **8** (không tách `if ... goto` khỏi lệnh gán liền trước nó).
 4. **⚠️ Hàm `checkKeyword()` trả gì khi gặp định danh? *(Đề 20221 · Câu 14)*:** Đáp án **`TK_IDENT`** (theo slide Unit 05; còn trong code `KPLC/token.c` trả `TK_NONE` rồi `scanner.c` đổi thành `TK_IDENT`).
-5. **⚠️ Điền ô bảng LL(1) khi $C \to \varepsilon$ *(Quiz · Câu 15)*:** Với $A \to xCB$ và $\text{FIRST}(B) = \{z, x\}$ (không sinh $\varepsilon$), $\text{FOLLOW}(C) = \{z, x\}$ nên **cột `$` phải là Lỗi** (PDF tích nhầm B!).
+5. **⚠️ Điền ô bảng LL(1) khi $C \to \varepsilon$ *(Quiz · Câu 15)*:** Với $A \to xCB$ và $\text{FIRST}(B) = \lbrace z, x \rbrace$ (không sinh $\varepsilon$), $\text{FOLLOW}(C) = \lbrace z, x \rbrace$ nên **cột `$` phải là Lỗi** (PDF tích nhầm B!).
 6. **Suy dẫn trái vs phải trong văn phạm đơn nghĩa *(Đề 20221 · Câu 5)*:** Khẳng định *"suy dẫn trái và phải phải giống nhau"* là **SAI** — chỉ có **cây phân tích** là duy nhất.
 7. **`return x*x;` trong KPL là lỗi gì? *(Đề 20221 · Câu 17)*:** **CHỈ lỗi cú pháp** (không phải lỗi từ vựng hay ngữ nghĩa, vì `return` được đọc là `TK_IDENT` hợp lệ, chỉ thiếu `:=`).
 8. **Biến điều khiển `for` có kiểu mảng *(Đề 20221 · Câu 10)*:** Là **lỗi ngữ nghĩa** (cần tra bảng ký hiệu để biết kiểu biến).

@@ -10,24 +10,28 @@
 | :---: | :--- | :--- | :--- |
 | **1** | Nhập môn ML & DM | ML vs DM, $T\text{–}P\text{–}E$, KDD, Supervised vs Unsupervised, No-Free-Lunch | Lý thuyết định nghĩa, phân loại bài toán |
 | **2** | Tiền xử lý & Biểu diễn dữ liệu | Làm sạch, điền khuyết, khử nhiễu (Binning/Outlier), chuẩn hóa, rời rạc hóa, giảm chiều | Rời rạc hóa đổi nhãn, chọn độ đo khoảng cách |
-| **3** | Hồi quy tuyến tính & Điều chuẩn | OLS (Normal Eq., GD), Ridge ($L_2$), Lasso ($L_1$), đa thức vẫn tuyến tính theo $\mathbf{w}$ | Tính tay $m^*, n^*$, SSE, Loss Ridge; bẫy $\lambda$, $w_j=0$ |
+| **3** | Hồi quy tuyến tính & Điều chuẩn | OLS (Normal Eq., GD), Ridge ($L_2$), Lasso ($L_1$), đa thức vẫn tuyến tính theo $\mathbf{w}$ | Tính tay $m^{\ast}, n^{\ast}$, SSE, Loss Ridge; bẫy $\lambda$, $w_j=0$ |
 | **4** | Đánh giá & Lựa chọn mô hình | Confusion Matrix, Precision/Recall/F1, ROC–AUC, MSE/MAE/$R^2$, Hold-out, Stratified, $k$-fold CV, Bias–Variance | Tính Accuracy/F1, xử lý mất cân bằng lớp, Overfit/Underfit |
 | **5** | Mô hình Xác suất & Naive Bayes | Định lý Bayes, Naive Bayes, Laplace Smoothing, MLE, MAP, Full Bayesian, GMM/EM, PGM (LDA, HMM, CRF) | Tính $\hat{\sigma}_{\text{MLE}}$ (chia $N$), bẫy MLE vs MAP |
 | **6** | $k$-Láng giềng gần nhất ($k$-NN) | Lazy learning, phi tham số, khoảng cách $L_1/L_2$/Hamming/Cosine, chuẩn hóa thang đo | Tính tay 3-NN / 7-NN, tác động $k$ nhỏ vs $k$ lớn |
 | **7** | Cây quyết định & Ensemble | ID3 (Entropy, IG), C4.5 (Gain Ratio), CART (Gini/MSE), Pre/Post-pruning, Bagging/Random Forest, Boosting | Tính tay $H(S), IG$ chọn nút gốc; bẫy ID3 & RF |
-| **8** | Máy vector hỗ trợ (SVM) | Lề $\frac{2}{\|\mathbf{w}\|}$, Hard/Soft-margin ($\xi_i, C$), Đối ngẫu Lagrange, Kernel Trick (Linear/Poly/RBF) | Xác định SV & $\xi_i>0$, tác động $C$, 3 bẫy SVM |
+| **8** | Máy vector hỗ trợ (SVM) | Lề $\frac{2}{\lVert \mathbf{w} \rVert}$, Hard/Soft-margin ($\xi_i, C$), Đối ngẫu Lagrange, Kernel Trick (Linear/Poly/RBF) | Xác định SV & $\xi_i>0$, tác động $C$, 3 bẫy SVM |
 | **9** | Mạng nơ-ron nhân tạo (ANN) | Perceptron (Novikoff), Net input, Sigmoid/Tanh/ReLU/Softmax, Backprop (chain rule), Momentum, Vanishing Gradient | Tính phi tuyến theo $\mathbf{x}$ và $\mathbf{w}$, ưu điểm ReLU |
 | **10** | Phân cụm (Clustering) | K-Means (SSE, cực tiểu địa phương, Elbow/Silhouette), HAC (Single/Complete/Average/Ward, Dendrogram) | Chạy tay K-means 2 vòng lặp, cập nhật tâm, bẫy $K$ |
 | **11** | Luật kết hợp (Association Rules) | Support count vs Support, Confidence, Lift, Nguyên lý Apriori, cắt tỉa ứng viên $C_k$, nút thắt $C_2$ | Lọc ứng viên Apriori, bẫy giá cả & bộ nhớ $C_2$ |
 
 **Quy trình KDD / Học máy chuẩn (GK 20261 Q13):**
-$$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệu} \longrightarrow \text{Mô hình hóa} \longrightarrow \text{Đánh giá kết quả}$$
+
+$$
+\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệu} \longrightarrow \text{Mô hình hóa} \longrightarrow \text{Đánh giá kết quả}
+$$
+
 *(Không bao giờ đặt "Đánh giá kết quả" trước "Mô hình hóa"! **Data Understanding / EDA** = thống kê mô tả + trực quan hóa để hiểu đặc điểm cơ bản của dữ liệu; **Data Mining** = tìm mẫu/xu hướng/kết hợp **ẩn** trong dữ liệu lớn; **Data Transformation** thuộc **Tiền xử lý**, KHÔNG phải nhiệm vụ DM.)*
 
 | Nhóm học | Dữ liệu huấn luyện | Bài toán & Thuật toán đại diện (IT3190) |
 | :--- | :--- | :--- |
 | **Có giám sát (Supervised)** | Có nhãn $(\mathbf{x}_i, y_i)$ | **Phân lớp (Classification):** Naive Bayes, KNN, Decision Tree (ID3/C4.5/CART), Random Forest, Logistic Regression, SVM, ANN.<br>**Hồi quy (Regression):** Linear Regression (OLS/Ridge/Lasso), KNN, CART, Random Forest, SVR, ANN. |
-| **Không giám sát (Unsupervised)** | Không nhãn $\{\mathbf{x}_i\}$ | **Phân cụm (Clustering):** K-means, HAC, GMM (phân khúc thị trường, nhóm hành vi web).<br>**Giảm chiều:** PCA, SVD. **Luật kết hợp:** Apriori, FP-Growth. |
+| **Không giám sát (Unsupervised)** | Không nhãn $\lbrace \mathbf{x}_i \rbrace$ | **Phân cụm (Clustering):** K-means, HAC, GMM (phân khúc thị trường, nhóm hành vi web).<br>**Giảm chiều:** PCA, SVD. **Luật kết hợp:** Apriori, FP-Growth. |
 | **Bán giám sát (Semi-supervised)** | Ít có nhãn + nhiều không nhãn | Self-training, Label Propagation, bán giám sát đồ thị. |
 | **Học tăng cường (RL)** | Tương tác môi trường (Reward) | Q-Learning, Policy Gradient (AlphaGo). |
 
@@ -44,16 +48,20 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 
 ### 2.1. Tiền xử lý, Khoảng cách & Rời rạc hóa
 
-- **Thống kê mô tả:** $\text{Mean} = \frac{1}{N}\sum x_i$; $\text{Median}$ = giá trị giữa sau sắp xếp; **$\text{Mode}$ = giá trị lặp lại nhiều nhất**.
+- **Thống kê mô tả:** $\text{Mean} = \frac{1}{N}\sum x_i$; $\text{Median}$ = giá trị giữa sau sắp xếp; **Mode = giá trị lặp lại nhiều nhất**.
 - **Chuẩn hóa (Normalization / Standardization):** đưa các thuộc tính số về cùng thang đo để tránh thuộc tính miền lớn áp đảo:
-  $$\text{Min-Max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}} \in [0,1], \qquad \text{Z-score: } x' = \frac{x - \mu}{\sigma} \quad (\mu'=0, \sigma'=1)$$
+
+$$
+\text{Min-Max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}} \in [0,1], \qquad \text{Z-score: } x' = \frac{x - \mu}{\sigma} \quad (\mu'=0, \sigma'=1)
+$$
+
 - **Xử lý nhiễu (Noisy data):** **Binning** (chia giỏ), **Outlier detection** (phát hiện ngoại lai). *(Normalization & Aggregation KHÔNG phải khử nhiễu!)*
 - **Xử lý khuyết (Missing values):** Điền thủ công, điền **mean/median cùng lớp**, dùng hồi quy/Bayes. *(Chuẩn hóa KHÔNG xử lý khuyết!)*
 - **Độ đo khoảng cách & Quy tắc chọn kiểu biến:**
   - **Euclidean ($L_2$):** $d_2(\mathbf{x},\mathbf{y}) = \sqrt{\sum_{j=1}^d (x_j - y_j)^2}$ — dùng cho **biến số/liên tục**.
   - **Manhattan ($L_1$):** $d_1(\mathbf{x},\mathbf{y}) = \sum_{j=1}^d |x_j - y_j| \ge 0$ — dùng cho **biến số/liên tục** (**KHÔNG** dùng cho định danh!).
   - **Minkowski ($L_p$):** $d_p(\mathbf{x},\mathbf{y}) = \left(\sum_{j=1}^d |x_j - y_j|^p\right)^{1/p}$ ($p=1 \to L_1$, $p=2 \to L_2$).
-  - **Cosine Similarity:** $\cos(\mathbf{x},\mathbf{y}) = \frac{\mathbf{x}^T\mathbf{y}}{\|\mathbf{x}\|_2 \|\mathbf{y}\|_2} \in [-1, 1]$ (độ đo góc, phổ biến cho văn bản).
+  - **Cosine Similarity:** $\cos(\mathbf{x},\mathbf{y}) = \frac{\mathbf{x}^T\mathbf{y}}{\lVert \mathbf{x} \rVert_2 \lVert \mathbf{y} \rVert_2} \in [-1, 1]$ (độ đo góc, phổ biến cho văn bản).
   - **Hamming:** $d_H(\mathbf{x},\mathbf{y}) = \sum_{j=1}^d \mathbb{I}(x_j \ne y_j)$ — **chuẩn cho biến định danh (nominal) / nhị phân**.
 - **Rời rạc hóa có giám sát theo biên đổi nhãn (GK 20261 Q11):**
   1. Sắp xếp các mẫu **tăng dần** theo giá trị thuộc tính liên tục $x$.
@@ -65,12 +73,23 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 ### 2.2. Đánh giá Mô hình, Hold-out, Cross-Validation & Bias–Variance
 
 - **Confusion Matrix** *(CHỈ dùng cho **phân loại**, KHÔNG dùng cho hồi quy!)*:
-  $$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}, \quad \text{Precision } (P) = \frac{TP}{TP + FP}, \quad \text{Recall / Sensitivity / TPR} = \frac{TP}{TP + FN}$$
-  $$\text{Specificity (TNR)} = \frac{TN}{TN + FP}, \quad \text{FPR} = \frac{FP}{FP + TN} = 1 - \text{TNR}, \quad F_1 = \frac{2PR}{P + R} = \frac{2TP}{2TP + FP + FN}$$
+
+$$
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}, \quad \text{Precision } (P) = \frac{TP}{TP + FP}, \quad \text{Recall / Sensitivity / TPR} = \frac{TP}{TP + FN}
+$$
+
+$$
+\text{Specificity (TNR)} = \frac{TN}{TN + FP}, \quad \text{FPR} = \frac{FP}{FP + TN} = 1 - \text{TNR}, \quad F_1 = \frac{2PR}{P + R} = \frac{2TP}{2TP + FP + FN}
+$$
+
 - **ROC & AUC:** Trục tung = $\text{TPR}$, trục hoành = $\text{FPR}$. $\text{AUC} = 1$: hoàn hảo; $\text{AUC} = 0.5$: đoán ngẫu nhiên.
 - **Dữ liệu mất cân bằng lớp (VD: 99.9% spam, 0.1% thường):** **KHÔNG dùng Accuracy**; dùng **Precision/Recall cho từng lớp**, **F1**, **PR-AUC**.
 - **Độ đo Hồi quy:**
-  $$\text{MSE} = \frac{1}{N}\sum_{i=1}^N (y_i - \hat{y}_i)^2, \quad \text{RMSE} = \sqrt{\text{MSE}}, \quad \text{MAE} = \frac{1}{N}\sum_{i=1}^N |y_i - \hat{y}_i|, \quad R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$$
+
+$$
+\text{MSE} = \frac{1}{N}\sum_{i=1}^N (y_i - \hat{y}_i)^2, \quad \text{RMSE} = \sqrt{\text{MSE}}, \quad \text{MAE} = \frac{1}{N}\sum_{i=1}^N |y_i - \hat{y}_i|, \quad R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}
+$$
+
 - **Chiến lược chia dữ liệu & Đánh giá:**
   - **Hold-out:** Chiến lược **đánh giá mô hình** (KHÔNG phải tiền xử lý hay thuật toán huấn luyện). Dùng **Stratified sampling (lấy mẫu phân tầng)** để khắc phục **mất cân bằng lớp** *(chỉ cho phân loại; không dùng cho hồi quy/không giám sát)*.
   - **$k$-fold Cross-Validation:** Vừa **đánh giá hiệu quả** vừa **lựa chọn siêu tham số/mô hình**; giảm ảnh hưởng xấu của sự ngẫu nhiên khi chia tập nhỏ; nhược điểm là **tốn thời gian** (huấn luyện $k$ lần; **LOOCV** với $k=N$ tốn $N$ lần, bias rất thấp).
@@ -88,38 +107,69 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 
 - **Bản chất "tuyến tính":** $f(\mathbf{x}) = w_0 + \sum_{j=1}^M w_j \phi_j(\mathbf{x})$ là **tuyến tính theo bộ tham số $\mathbf{w}$**, KHÔNG bắt buộc tuyến tính theo đầu vào $x$ (hồi quy đa thức $w_0 + w_1 x + w_2 x^2$ vẫn là hồi quy tuyến tính!). Các hệ số $w_j$ có thể dương, âm hoặc $0$.
 - **Hàm mất mát OLS (hàm lồi):**
-  $$\mathbf{w}^*_{\text{OLS}} = \arg\min_{\mathbf{w}} \sum_{i=1}^N \left(y_i - w_0 - \sum_{j=1}^n w_j x_{ij}\right)^2 = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$$
+
+$$
+\mathbf{w}^{\ast}_{\text{OLS}} = \arg\min_{\mathbf{w}} \sum_{i=1}^N \left(y_i - w_0 - \sum_{j=1}^n w_j x_{ij}\right)^2 = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}
+$$
+
   *(Nhược điểm OLS: $\mathbf{X}^T\mathbf{X}$ có thể không khả nghịch, tính nghịch đảo đắt khi nhiều chiều, dễ overfit.)*
 - **Công thức bấm máy 1 biến $f(x) = w_0 + w_1 x$ (hay $mx + n$):**
-  $$w_1 = \frac{\sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^N (x_i - \bar{x})^2} = \frac{N\sum x_i y_i - (\sum x_i)(\sum y_i)}{N\sum x_i^2 - (\sum x_i)^2}, \qquad w_0 = \bar{y} - w_1 \bar{x}$$
+
+$$
+w_1 = \frac{\sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^N (x_i - \bar{x})^2} = \frac{N\sum x_i y_i - (\sum x_i)(\sum y_i)}{N\sum x_i^2 - (\sum x_i)^2}, \qquad w_0 = \bar{y} - w_1 \bar{x}
+$$
+
 - **MẸO TÍNH NHANH GIÁ TRỊ HÀM MỤC TIÊU TỐI ƯU (cả OLS lẫn Ridge!):**
-  $$L(\mathbf{w}^*) = \mathbf{y}^T\mathbf{y} - \mathbf{y}^T\mathbf{X}\mathbf{w}^* = \sum_{i=1}^N y_i^2 - \left(m^*\sum_{i=1}^N x_i y_i + n^*\sum_{i=1}^N y_i\right)$$
+
+$$
+L(\mathbf{w}^{\ast}) = \mathbf{y}^T\mathbf{y} - \mathbf{y}^T\mathbf{X}\mathbf{w}^{\ast} = \sum_{i=1}^N y_i^2 - \left(m^{\ast}\sum_{i=1}^N x_i y_i + n^{\ast}\sum_{i=1}^N y_i\right)
+$$
+
   *(Không cần thay từng điểm vào rồi bình phương từng cái — rút ngắn 70% thời gian bấm máy!)*
 - **Ridge ($L_2$) vs Lasso ($L_1$):**
 
 | Tiêu chí | Ridge Regression ($L_2$) | Lasso Regression ($L_1$) |
 | :--- | :--- | :--- |
-| **Hàm mục tiêu (Quy ước HUST!)** | $\sum (y_i - \hat{y}_i)^2 + \lambda \|\mathbf{w}\|_2^2$ | $\sum (y_i - \hat{y}_i)^2 + \lambda \|\mathbf{w}\|_1$ |
-| **Nghiệm đóng** | $\mathbf{w}^* = (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^T\mathbf{y}$ *(luôn khả nghịch khi $\lambda>0$)* | Không có nghiệm đóng tổng quát (vùng ràng buộc hình thoi có đỉnh nhọn) |
+| **Hàm mục tiêu (Quy ước HUST!)** | $\sum (y_i - \hat{y}_i)^2 + \lambda \lVert \mathbf{w} \rVert_2^2$ | $\sum (y_i - \hat{y}_i)^2 + \lambda \lVert \mathbf{w} \rVert_1$ |
+| **Nghiệm đóng** | $\mathbf{w}^{\ast} = (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^T\mathbf{y}$ *(luôn khả nghịch khi $\lambda>0$)* | Không có nghiệm đóng tổng quát (vùng ràng buộc hình thoi có đỉnh nhọn) |
 | **Tác dụng trọng số** | Thu nhỏ đều các trọng số gần $0$, xử lý đa cộng tuyến | **Tạo nghiệm thưa** — ép nhiều $w_j = 0$ $\implies$ **chọn lọc thuộc tính (feature selection)** |
-| **Ảnh hưởng $\lambda$** | $\lambda \to 0$: về OLS $\to$ dễ **overfit**; $\lambda \to +\infty$: $\mathbf{w}^*\to\mathbf{0}$ $\to$ **underfit**; $\lambda > 0$ làm **tăng lỗi train** so với OLS. | Lưu ý bẫy (GK 20261 Q6): $w_j = 0$ **KHÔNG suy ra $x_j$ độc lập thống kê với $y$** (có thể do đa cộng tuyến, quan hệ phi tuyến, hoặc $\lambda$ lớn). |
+| **Ảnh hưởng $\lambda$** | $\lambda \to 0$: về OLS $\to$ dễ **overfit**; $\lambda \to +\infty$: $\mathbf{w}^{\ast}\to\mathbf{0}$ $\to$ **underfit**; $\lambda > 0$ làm **tăng lỗi train** so với OLS. | Lưu ý bẫy (GK 20261 Q6): $w_j = 0$ **KHÔNG suy ra $x_j$ độc lập thống kê với $y$** (có thể do đa cộng tuyến, quan hệ phi tuyến, hoặc $\lambda$ lớn). |
 
-> **QUY ƯỚC ĐỀ HUST (GK 20261 Q24):** Với $f(x) = mx + n$, Ridge phạt **cả $m$ lẫn $n$**: $L(m,n) = \sum (mx_i + n - y_i)^2 + \lambda(m^2 + n^2)$, giải hệ $2\times 2$:
-> $$\begin{pmatrix} \sum x_i^2 + \lambda & \sum x_i \\ \sum x_i & N + \lambda \end{pmatrix} \begin{pmatrix} m^* \\ n^* \end{pmatrix} = \begin{pmatrix} \sum x_i y_i \\ \sum y_i \end{pmatrix}$$
+> **QUY ƯỚC ĐỀ HUST (GK 20261 Q24):** Với $f(x) = mx + n$, Ridge phạt **cả $m$ lẫn $n$**: $L(m,n) = \sum (mx_i + n - y_i)^2 + \lambda(m^2 + n^2)$, giải hệ $2 \times 2$:
+
+```math
+\begin{pmatrix} \sum x_i^2 + \lambda & \sum x_i \\ \sum x_i & N + \lambda \end{pmatrix} \begin{pmatrix} m^{\ast} \\ n^{\ast} \end{pmatrix} = \begin{pmatrix} \sum x_i y_i \\ \sum y_i \end{pmatrix}
+```
 
 ---
 
 ### 2.4. Xác suất: Bayes, Naive Bayes, MLE vs MAP
 
 - **Định lý Bayes:**
-  $$\underbrace{P(y \mid \mathbf{x})}_{\text{Posterior (hậu nghiệm)}} = \frac{\overbrace{P(\mathbf{x} \mid y)}^{\text{Likelihood (hợp lý)}} \cdot \overbrace{P(y)}^{\text{Prior (tiên nghiệm)}}}{\underbrace{P(\mathbf{x})}_{\text{Evidence}}}$$
+
+$$
+\underbrace{P(y \mid \mathbf{x})}_{\text{Posterior (hậu nghiệm)}} = \frac{\overbrace{P(\mathbf{x} \mid y)}^{\text{Likelihood (hợp lý)}} \cdot \overbrace{P(y)}^{\text{Prior (tiên nghiệm)}}}{\underbrace{P(\mathbf{x})}_{\text{Evidence}}}
+$$
+
 - **Naive Bayes:** Giả định các thuộc tính $x_1, \dots, x_d$ **độc lập có điều kiện** khi biết nhãn $y$:
-  $$\hat{y} = \arg\max_y P(y)\prod_{j=1}^d P(x_j \mid y)$$
+
+$$
+\hat{y} = \arg\max_y P(y)\prod_{j=1}^d P(x_j \mid y)
+$$
+
 - **Laplace Smoothing (Add-$\alpha$, thường $\alpha=1$)** — chống xác suất bằng $0$:
-  $$\hat{P}(x_j = v \mid y) = \frac{\text{count}(x_j = v, y) + \alpha}{N_y + \alpha \cdot K_j} \qquad (K_j: \text{số giá trị phân biệt của thuộc tính } j)$$
+
+$$
+\hat{P}(x_j = v \mid y) = \frac{\text{count}(x_j = v, y) + \alpha}{N_y + \alpha \cdot K_j} \qquad (K_j: \text{số giá trị phân biệt của thuộc tính } j)
+$$
+
 - **MLE cho phân bố chuẩn $\mathcal{N}(\mu, \sigma^2)$ — CHÚ Ý MẪU SỐ $N$ (GK 20261 Q1!):**
-  $$\hat{\mu}_{\text{MLE}} = \frac{1}{N}\sum_{i=1}^N x_i, \qquad \hat{\sigma}_{\text{MLE}} = \sqrt{\frac{1}{N}\sum_{i=1}^N (x_i - \hat{\mu}_{\text{MLE}})^2}$$
-  *(Đề HUST hỏi "ước lượng tham số tối ưu" của $\mathcal{N}(\mu,\sigma)$ $\implies$ chia **$N$**, KHÔNG chia $N-1$!)*
+
+$$
+\hat{\mu}_{\text{MLE}} = \frac{1}{N}\sum_{i=1}^N x_i, \qquad \hat{\sigma}_{\text{MLE}} = \sqrt{\frac{1}{N}\sum_{i=1}^N (x_i - \hat{\mu}_{\text{MLE}})^2}
+$$
+
+  *(Đề HUST hỏi "ước lượng tham số tối ưu" của $\mathcal{N}(\mu,\sigma)$ $\implies$ chia $\mathbf{N}$, KHÔNG chia $N-1$!)*
 - **So sánh MLE vs MAP vs Full Bayesian:**
 
 | Phương pháp | Công thức | Cần Prior $P(\theta)$? | Kết quả đầu ra | Liên hệ & Vai trò |
@@ -163,9 +213,13 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 
 ### 2.7. Mạng Nơ-ron Nhân tạo (ANN) & Perceptron
 
-- **Perceptron:** Đầu ra $\in \{-1, +1\}$; chỉ phân tách dữ liệu **tuyến tính** (không giải được bài toán XOR). **Định lý hội tụ Novikoff:** Đảm bảo hội tụ sau hữu hạn bước **nếu dữ liệu phân tách tuyến tính** (không phụ thuộc khởi tạo trọng số $=0$).
+- **Perceptron:** Đầu ra $\in \lbrace -1, +1 \rbrace$; chỉ phân tách dữ liệu **tuyến tính** (không giải được bài toán XOR). **Định lý hội tụ Novikoff:** Đảm bảo hội tụ sau hữu hạn bước **nếu dữ liệu phân tách tuyến tính** (không phụ thuộc khởi tạo trọng số $=0$).
 - **Hồi quy Logistic (Logistic Regression — phân loại nhị phân tuyến tính):**
-  $$P(y=1\mid\mathbf{x}) = \sigma(\mathbf{w}^T\mathbf{x}+b) = \frac{1}{1+e^{-(\mathbf{w}^T\mathbf{x}+b)}}, \qquad \mathcal{L}_{\text{BCE}} = -\frac{1}{N}\sum_{i=1}^N \Big[y_i\ln \hat{y}_i + (1-y_i)\ln(1-\hat{y}_i)\Big]$$
+
+$$
+P(y=1\mid\mathbf{x}) = \sigma(\mathbf{w}^T\mathbf{x}+b) = \frac{1}{1+e^{-(\mathbf{w}^T\mathbf{x}+b)}}, \qquad \mathcal{L}_{\text{BCE}} = -\frac{1}{N}\sum_{i=1}^N \Big[y_i\ln \hat{y}_i + (1-y_i)\ln(1-\hat{y}_i)\Big]
+$$
+
   *(Lưu ý GK 20261 Q20: Hồi quy tuyến tính chỉ dùng cho **bài toán hồi quy**; phân loại tuyến tính dùng **Logistic Regression** hoặc SVM!)*
 - **Cấu trúc 1 nơ-ron:** Tính *net input* $z = \sum_i w_i x_i + b$ $\longrightarrow$ **Hàm kích hoạt** $g(z)$ nhận *net input* $z$ để **tính đầu ra của nơ-ron** *(không tác động trực tiếp lên vector đầu vào thô!)*.
 - **Các hàm kích hoạt hay hỏi:**
@@ -183,12 +237,20 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 
 ### 2.8. Support Vector Machines (SVM)
 
-- **Siêu phẳng phân tách:** $\mathbf{w}^T\mathbf{x} + b = 0$; khoảng cách từ $\mathbf{x}_i$ đến siêu phẳng: $\frac{|\mathbf{w}^T\mathbf{x}_i + b|}{\|\mathbf{w}\|}$; **độ rộng lề (margin):** $\frac{2}{\|\mathbf{w}\|}$.
+- **Siêu phẳng phân tách:** $\mathbf{w}^T\mathbf{x} + b = 0$; khoảng cách từ $\mathbf{x}_i$ đến siêu phẳng: $\frac{|\mathbf{w}^T\mathbf{x}_i + b|}{\lVert \mathbf{w} \rVert}$; **độ rộng lề (margin):** $\frac{2}{\lVert \mathbf{w} \rVert}$.
 - **Hard-margin SVM** (dữ liệu phân tách tuyến tính):
-  $$\min_{\mathbf{w}, b} \frac{1}{2}\|\mathbf{w}\|^2 \quad \text{s.t.} \quad y_i(\mathbf{w}^T\mathbf{x}_i + b) \ge 1,\;\forall i$$
+
+$$
+\min_{\mathbf{w}, b} \frac{1}{2}\lVert \mathbf{w} \rVert^2 \quad \text{s.t.} \quad y_i(\mathbf{w}^T\mathbf{x}_i + b) \ge 1,\;\forall i
+$$
+
   - Các **Support Vectors (SV)** ($\alpha_i > 0$) nằm **đúng trên siêu phẳng lề dương** ($\mathbf{w}^T\mathbf{x}+b=+1$) hoặc **lề âm** ($\mathbf{w}^T\mathbf{x}+b=-1$).
 - **Soft-margin SVM** (cho phép vi phạm lề bằng biến bù $\xi_i \ge 0$):
-  $$\min_{\mathbf{w}, b, \boldsymbol{\xi}} \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^m \xi_i \quad \text{s.t.} \quad y_i(\mathbf{w}^T\mathbf{x}_i + b) \ge 1 - \xi_i,\;\xi_i \ge 0$$
+
+$$
+\min_{\mathbf{w}, b, \boldsymbol{\xi}} \frac{1}{2}\lVert \mathbf{w} \rVert^2 + C\sum_{i=1}^m \xi_i \quad \text{s.t.} \quad y_i(\mathbf{w}^T\mathbf{x}_i + b) \ge 1 - \xi_i,\;\xi_i \ge 0
+$$
+
   - **Vị trí điểm theo $\xi_i$ (hay thi nhất!):**
     - Ngoài lề đúng phía ($y_i f(\mathbf{x}_i) > 1$) hoặc nằm đúng trên lề ($=1$) $\implies \xi_i = 0$.
     - **Bên trong lề** ($0 < y_i f(\mathbf{x}_i) < 1$) $\implies 0 < \xi_i < 1$ ($\xi_i \ne 0$).
@@ -197,9 +259,13 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
     - **$C$ lớn** (VD: $C=100$): phạt lỗi rất nặng $\to$ lề **hẹp** $\to$ dễ **overfitting**, nhạy với ngoại lai.
     - **$C$ nhỏ**: ưu tiên cực đại lề $\to$ lề **rộng hơn** $\to$ **giảm overfitting** & **ít nhạy cảm với ngoại lai** (quá nhỏ thì underfit).
 - **Bài toán đối ngẫu (Lagrange cho ràng buộc bất đẳng thức tuyến tính) & Kernel Trick:**
-  $$\max_{\boldsymbol{\alpha}} \sum_{i=1}^m \alpha_i - \frac{1}{2}\sum_{i=1}^m \sum_{j=1}^m \alpha_i \alpha_j y_i y_j (\mathbf{x}_i^T \mathbf{x}_j) \quad \text{s.t.} \quad \sum_{i=1}^m \alpha_i y_i = 0,\; 0 \le \alpha_i \le C$$
+
+$$
+\max_{\boldsymbol{\alpha}} \sum_{i=1}^m \alpha_i - \frac{1}{2}\sum_{i=1}^m \sum_{j=1}^m \alpha_i \alpha_j y_i y_j (\mathbf{x}_i^T \mathbf{x}_j) \quad \text{s.t.} \quad \sum_{i=1}^m \alpha_i y_i = 0,\; 0 \le \alpha_i \le C
+$$
+
   - Chỉ phụ thuộc vào **tích vô hướng $\mathbf{x}_i^T \mathbf{x}_j$** (không cần tọa độ riêng lẻ $\mathbf{x}_i$) $\implies$ thay bằng **Kernel** $K(\mathbf{x}_i,\mathbf{x}_j) = \phi(\mathbf{x}_i)^T\phi(\mathbf{x}_j)$:
-    - **Linear:** $\mathbf{x}_i^T\mathbf{x}_j$; **Polynomial:** $(\mathbf{x}_i^T\mathbf{x}_j + c)^d$; **RBF/Gaussian:** $\exp(-\gamma\|\mathbf{x}_i - \mathbf{x}_j\|^2)$.
+    - **Linear:** $\mathbf{x}_i^T\mathbf{x}_j$; **Polynomial:** $(\mathbf{x}_i^T\mathbf{x}_j + c)^d$; **RBF/Gaussian:** $\exp(-\gamma\lVert \mathbf{x}_i - \mathbf{x}_j \rVert^2)$.
 - **3 Định lý chống bẫy SVM (CK 20211 Q9, 20221 Q17):**
   1. **Luôn có $\ge 2$ vector hỗ trợ** (không thể có 0 SV vì sẽ kéo theo $\mathbf{w}=\mathbf{0}$).
   2. SVM tối ưu **KHÔNG thể dự đoán sai toàn bộ tập huấn luyện** (vì sẽ có hàm mục tiêu $> Cm$, tệ hơn nghiệm tầm thường $\mathbf{w}=\mathbf{0}, b=0$ có giá trị $Cm$).
@@ -210,11 +276,11 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 ### 2.9. Phân cụm: K-Means & Phân cụm Phân cấp (HAC)
 
 - **K-Means** (học không giám sát, $K$ cố định cho trước — không tự điều chỉnh, không yêu cầu số chiều $\le N$):
-  - **Hàm mục tiêu (WCSS / SSE):** $J = \sum_{k=1}^K \sum_{\mathbf{x}_i \in C_k} \|\mathbf{x}_i - \boldsymbol{\mu}_k\|_2^2$ (không lồi).
+  - **Hàm mục tiêu (WCSS / SSE):** $J = \sum_{k=1}^K \sum_{\mathbf{x}_i \in C_k} \lVert \mathbf{x}_i - \boldsymbol{\mu}_k \rVert_2^2$ (không lồi).
   - **4 bước giải tay:** (1) Khởi tạo $K$ tâm $\boldsymbol{\mu}_1,\dots,\boldsymbol{\mu}_K$ $\to$ (2) Gán mỗi $\mathbf{x}_i$ vào cụm có $d(\mathbf{x}_i, \boldsymbol{\mu}_k)$ nhỏ nhất $\to$ (3) Cập nhật tâm $\boldsymbol{\mu}_k = \frac{1}{|C_k|}\sum_{\mathbf{x}_i\in C_k}\mathbf{x}_i$ $\to$ (4) Lặp đến khi cụm/tâm không đổi.
   - **Tính chất vàng:**
     - Đảm bảo hội tụ sau hữu hạn bước tới **cực tiểu địa phương** (KHÔNG đảm bảo cực tiểu toàn cục!).
-    - **Nhạy cảm với khởi tạo** (chạy nhiều lần độc lập, chọn lần có $\frac{1}{N}\sum\|\mathbf{x}_i - \boldsymbol{\mu}_{z_i}\|^2$ **nhỏ nhất**) và **nhạy cảm với ngoại lai (outliers)**.
+    - **Nhạy cảm với khởi tạo** (chạy nhiều lần độc lập, chọn lần có $\frac{1}{N}\sum\lVert \mathbf{x}_i - \boldsymbol{\mu}_{z_i} \rVert^2$ **nhỏ nhất**) và **nhạy cảm với ngoại lai (outliers)**.
     - Chỉ tốt với cụm **hình cầu/lồi** (kém với cụm cong/mật độ khác nhau).
     - Tăng $K \implies$ lỗi huấn luyện $J$ giảm dần ($J=0$ khi $K=N$), làm tăng độ phức tạp và dễ **overfit** (KHÔNG phải underfit!).
     - Chọn $K$: **Phương pháp khuỷu tay (Elbow)** & **Silhouette Score** $s(i) = \frac{b(i)-a(i)}{\max(a(i), b(i))} \in [-1, 1]$.
@@ -228,9 +294,19 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 ### 2.10. Luật Kết hợp (Association Rules) & Apriori
 
 - **Công thức bắt buộc nhớ (phân biệt Support Count vs Support!):**
-  $$\text{Support count: } \sigma(X) = \text{Tổng số giao dịch chứa } X, \qquad \text{Support: } s(X) = \frac{\sigma(X)}{N}$$
-  $$\text{Support}(X \to Y) = s(X \cup Y) = \frac{\sigma(X \cup Y)}{N}, \qquad \text{Confidence}(X \to Y) = \frac{s(X \cup Y)}{s(X)} = \frac{\sigma(X \cup Y)}{\sigma(X)}$$
-  $$\text{Lift}(X \to Y) = \frac{\text{Confidence}(X \to Y)}{s(Y)} = \frac{s(X \cup Y)}{s(X)\,s(Y)} \quad \begin{cases} > 1: & \text{tương quan dương (có ích)} \\ = 1: & \text{độc lập} \\ < 1: & \text{tương quan âm} \end{cases}$$
+
+$$
+\text{Support count: } \sigma(X) = \text{Tổng số giao dịch chứa } X, \qquad \text{Support: } s(X) = \frac{\sigma(X)}{N}
+$$
+
+$$
+\text{Support}(X \to Y) = s(X \cup Y) = \frac{\sigma(X \cup Y)}{N}, \qquad \text{Confidence}(X \to Y) = \frac{s(X \cup Y)}{s(X)} = \frac{\sigma(X \cup Y)}{\sigma(X)}
+$$
+
+```math
+\text{Lift}(X \to Y) = \frac{\text{Confidence}(X \to Y)}{s(Y)} = \frac{s(X \cup Y)}{s(X)\,s(Y)} \quad \begin{cases} > 1: & \text{tương quan dương (có ích)} \\ = 1: & \text{độc lập} \\ < 1: & \text{tương quan âm} \end{cases}
+```
+
 - **Nguyên lý Apriori (Tính chất đóng xuống / Anti-monotonicity):**
   - Mọi tập con của tập phổ biến đều phổ biến.
   - **Mọi tập cha chứa tập KHÔNG phổ biến chắc chắn KHÔNG phổ biến** (dùng để cắt tỉa ứng viên $C_k$ ngay trước khi quét CSDL!).
@@ -274,10 +350,10 @@ $$\text{Thu thập dữ liệu} \longrightarrow \text{Tiền xử lý dữ liệ
 1. **Đọc kỹ 2 từ khóa chết người ở cuối câu hỏi:** Đề hỏi phát biểu **ĐÚNG** hay phát biểu **SAI**? Chọn **1 đáp án** (nút tròn) hay **nhiều đáp án** (ô vuông)? *(Đề HUST IT3190 cực hay ra câu "Chọn các phát biểu SAI" về SVM, MAP, K-means, Random Forest, Ridge!)*
 2. **Kiểm tra máy tính cầm tay (Casio fx-580VN X / tương đương):**
    - Bật chế độ thống kê `MODE 6` (Statistics) để kiểm nhanh $\bar{x}, \sum x_i, \sum x_i^2, \sum x_i y_i, \hat{\sigma}_{\text{MLE}}$ (**chú ý lấy $\sigma_x$ chia $N$, KHÔNG lấy $s_x$ chia $N-1$!**).
-   - Bật `MODE 9` (Equation) giải hệ $2\times 2$ cho OLS & Ridge trong 10 giây; tính Loss tối ưu bằng mẹo $\sum y_i^2 - (m^*\sum x_i y_i + n^*\sum y_i)$.
+   - Bật `MODE 9` (Equation) giải hệ $2\times 2$ cho OLS & Ridge trong 10 giây; tính Loss tối ưu bằng mẹo $\sum y_i^2 - (m^{\ast}\sum x_i y_i + n^{\ast}\sum y_i)$.
 3. **Check nhanh các con số hay ra lại nguyên bản trong đề HUST:**
    - K-means với $A(0,2), B(0,1), C(1,0)$, khởi tạo $A, B$ $\implies$ hội tụ tại **$A$ và trung điểm $BC = (0.5, 0.5)$**.
-   - 7-NN truy vấn $(1,1)$ với bảng 8 điểm quen thuộc $\implies$ 4 điểm $c_2$, 3 điểm $c_1$ $\implies$ **$c_2$**.
+   - 7-NN truy vấn $(1,1)$ với bảng 8 điểm quen thuộc $\implies$ 4 điểm $c_2$, 3 điểm $c_1$ $\implies$ $\mathbf{c_2}$.
    - ID3 chọn nút gốc `Age` vs `Income` (10 mẫu: 6 Yes, 4 No) $\implies$ $IG(\text{Income}) \approx 0.610 > IG(\text{Age}) \approx 0.171$ $\implies$ **`Income`**.
    - Khoảng cách Euclid $X(1,7), Y(4,3)$ $\implies$ $\sqrt{3^2+4^2} = \mathbf{5}$.
    - Confusion Matrix $(6954, 46 / 412, 2588)$ $\implies$ $\text{Accuracy} = \mathbf{(6954 + 2588)/10000}$.

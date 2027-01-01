@@ -52,10 +52,10 @@ Hàm đánh giá nào để chọn thuộc tính kiểm tra là phù hợp nhấ
 
 ## Câu 6
 
-Cho trước tập dữ liệu không có nhãn gồm $N$ điểm dữ liệu: $\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N\}$. Chúng ta chạy K-means với 50 lần khởi tạo ngẫu nhiên tâm cụm khác nhau (luôn với cùng số lượng tâm cụm $K$) và thu được 50 bộ tâm cụm khác nhau. Đâu là cách được gợi ý cho việc chọn 1 kết quả từ 50 kết quả trên để sử dụng?
+Cho trước tập dữ liệu không có nhãn gồm $N$ điểm dữ liệu: $\lbrace \mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \rbrace$. Chúng ta chạy K-means với 50 lần khởi tạo ngẫu nhiên tâm cụm khác nhau (luôn với cùng số lượng tâm cụm $K$) và thu được 50 bộ tâm cụm khác nhau. Đâu là cách được gợi ý cho việc chọn 1 kết quả từ 50 kết quả trên để sử dụng?
 
 - **A.** Chỉ có cách duy nhất để chọn là yêu cầu dữ liệu phải có nhãn $y_i$
-- **B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i - \mathbf{m}_{z_i}\|^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
+- **B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \lVert \mathbf{x}_i - \mathbf{m}_{z_i} \rVert^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
 - **C.** Luôn chọn lần cuối cùng (thứ 50), vì lần này có khả năng đã hội tụ thành một giải pháp tốt
 
 ## Câu 7
@@ -130,7 +130,7 @@ Minh đang sử dụng một mạng nơ-ron nhiều tầng và nhận thấy r�
 
 ## Câu 15
 
-Hồi quy Ridge sẽ tìm $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$ khi cần học một hàm từ một tập học $\{(\mathbf{x}_1, y_1), \dots, (\mathbf{x}_M, y_M)\}$. Tham số $\lambda$ gợi ý điều gì? *(Chọn một hoặc nhiều đáp án)*
+Hồi quy Ridge sẽ tìm $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$ khi cần học một hàm từ một tập học $\lbrace (\mathbf{x}_1, y_1), \dots, (\mathbf{x}_M, y_M) \rbrace$. Tham số $\lambda$ gợi ý điều gì? *(Chọn một hoặc nhiều đáp án)*
 
 - **A.** Khi $\lambda \to +\infty$, hàm học được sẽ có xu hướng bị underfitting
 - **B.** Khi $\lambda \to +\infty$, hàm học được sẽ có xu hướng bị overfitting
@@ -296,27 +296,27 @@ Cho trước các tập mục kích thước là 2 (2-itemsets) và tổng số 
 
 | 2-itemset | Count |
 |:---:|---:|
-| $\{i1, i2\}$ | 6 |
-| $\{i1, i3\}$ | 7 |
-| $\{i1, i4\}$ | 4 |
-| $\{i2, i3\}$ | 6 |
-| $\{i2, i4\}$ | 9 |
-| $\{i3, i4\}$ | 6 |
+| $\lbrace i1, i2 \rbrace$ | 6 |
+| $\lbrace i1, i3 \rbrace$ | 7 |
+| $\lbrace i1, i4 \rbrace$ | 4 |
+| $\lbrace i2, i3 \rbrace$ | 6 |
+| $\lbrace i2, i4 \rbrace$ | 9 |
+| $\lbrace i3, i4 \rbrace$ | 6 |
 
 Nếu ngưỡng của support count là 6, theo thuật toán Apriori, tập mục 3-itemset nào sau đây không phải là tập mục thường xuyên?
 
-- **A.** $\{i2, i3, i4\}$
-- **B.** $\{i1, i2, i4\}$
+- **A.** $\lbrace i2, i3, i4 \rbrace$
+- **B.** $\lbrace i1, i2, i4 \rbrace$
 - **C.** tất cả các tập mục kích thước 3 (3-itemsets)
-- **D.** $\{i1, i2, i3\}$
+- **D.** $\lbrace i1, i2, i3 \rbrace$
 
 ## Câu 33
 
-Phương pháp bình phương tối thiểu học một hàm $f(\mathbf{x}) = w_0 + w_1 x_1 + \dots + w_n x_n$ từ một tập học có cỡ $M$ bằng cách tìm véctơ $\mathbf{w}^* = (w_0^*, w_1^*, \dots, w_n^*)$, trong đó
+Phương pháp bình phương tối thiểu học một hàm $f(\mathbf{x}) = w_0 + w_1 x_1 + \dots + w_n x_n$ từ một tập học có cỡ $M$ bằng cách tìm véctơ $\mathbf{w}^{\ast} = (w_0^{\ast}, w_1^{\ast}, \dots, w_n^{\ast})$, trong đó
 
-- **A.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$
-- **B.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})$
-- **C.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
+- **A.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$
+- **B.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})$
+- **C.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
 
 ## Câu 34
 
@@ -337,7 +337,7 @@ Một mạng nơ-ron nhân tạo có thể được coi là một hàm phi tuy�
 
 ## Câu 36
 
-Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\|\mathbf{w}\|^2 + C\sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
+Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\lVert \mathbf{w} \rVert^2 + C\sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
 
 - **A.** tăng khả năng overfitting
 - **B.** giảm khả năng overfitting

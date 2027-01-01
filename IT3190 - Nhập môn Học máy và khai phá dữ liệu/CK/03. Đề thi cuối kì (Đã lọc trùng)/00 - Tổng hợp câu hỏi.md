@@ -69,10 +69,10 @@ Hàm đánh giá nào để chọn thuộc tính kiểm tra là phù hợp nhấ
 
 ### Câu 6
 
-Cho trước tập dữ liệu không có nhãn gồm $N$ điểm dữ liệu: $\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N\}$. Chúng ta chạy K-means với 50 lần khởi tạo ngẫu nhiên tâm cụm khác nhau (luôn với cùng số lượng tâm cụm $K$) và thu được 50 bộ tâm cụm khác nhau. Đâu là cách được gợi ý cho việc chọn 1 kết quả từ 50 kết quả trên để sử dụng?
+Cho trước tập dữ liệu không có nhãn gồm $N$ điểm dữ liệu: $\lbrace \mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_N \rbrace$. Chúng ta chạy K-means với 50 lần khởi tạo ngẫu nhiên tâm cụm khác nhau (luôn với cùng số lượng tâm cụm $K$) và thu được 50 bộ tâm cụm khác nhau. Đâu là cách được gợi ý cho việc chọn 1 kết quả từ 50 kết quả trên để sử dụng?
 
 - **A.** Chỉ có cách duy nhất để chọn là yêu cầu dữ liệu phải có nhãn $y_i$
-- **B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i - \mathbf{m}_{z_i}\|^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
+- **B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \lVert \mathbf{x}_i - \mathbf{m}_{z_i} \rVert^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
 - **C.** Luôn chọn lần cuối cùng (thứ 50), vì lần này có khả năng đã hội tụ thành một giải pháp tốt
 
 ### Câu 7
@@ -147,7 +147,7 @@ Minh đang sử dụng một mạng nơ-ron nhiều tầng và nhận thấy r�
 
 ### Câu 15
 
-Hồi quy Ridge sẽ tìm $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$ khi cần học một hàm từ một tập học $\{(\mathbf{x}_1, y_1), \dots, (\mathbf{x}_M, y_M)\}$. Tham số $\lambda$ gợi ý điều gì? *(Chọn một hoặc nhiều đáp án)*
+Hồi quy Ridge sẽ tìm $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$ khi cần học một hàm từ một tập học $\lbrace (\mathbf{x}_1, y_1), \dots, (\mathbf{x}_M, y_M) \rbrace$. Tham số $\lambda$ gợi ý điều gì? *(Chọn một hoặc nhiều đáp án)*
 
 - **A.** Khi $\lambda \to +\infty$, hàm học được sẽ có xu hướng bị underfitting
 - **B.** Khi $\lambda \to +\infty$, hàm học được sẽ có xu hướng bị overfitting
@@ -313,27 +313,27 @@ Cho trước các tập mục kích thước là 2 (2-itemsets) và tổng số 
 
 | 2-itemset | Count |
 |:---:|---:|
-| $\{i1, i2\}$ | 6 |
-| $\{i1, i3\}$ | 7 |
-| $\{i1, i4\}$ | 4 |
-| $\{i2, i3\}$ | 6 |
-| $\{i2, i4\}$ | 9 |
-| $\{i3, i4\}$ | 6 |
+| $\lbrace i1, i2 \rbrace$ | 6 |
+| $\lbrace i1, i3 \rbrace$ | 7 |
+| $\lbrace i1, i4 \rbrace$ | 4 |
+| $\lbrace i2, i3 \rbrace$ | 6 |
+| $\lbrace i2, i4 \rbrace$ | 9 |
+| $\lbrace i3, i4 \rbrace$ | 6 |
 
 Nếu ngưỡng của support count là 6, theo thuật toán Apriori, tập mục 3-itemset nào sau đây không phải là tập mục thường xuyên?
 
-- **A.** $\{i2, i3, i4\}$
-- **B.** $\{i1, i2, i4\}$
+- **A.** $\lbrace i2, i3, i4 \rbrace$
+- **B.** $\lbrace i1, i2, i4 \rbrace$
 - **C.** tất cả các tập mục kích thước 3 (3-itemsets)
-- **D.** $\{i1, i2, i3\}$
+- **D.** $\lbrace i1, i2, i3 \rbrace$
 
 ### Câu 33
 
-Phương pháp bình phương tối thiểu học một hàm $f(\mathbf{x}) = w_0 + w_1 x_1 + \dots + w_n x_n$ từ một tập học có cỡ $M$ bằng cách tìm véctơ $\mathbf{w}^* = (w_0^*, w_1^*, \dots, w_n^*)$, trong đó
+Phương pháp bình phương tối thiểu học một hàm $f(\mathbf{x}) = w_0 + w_1 x_1 + \dots + w_n x_n$ từ một tập học có cỡ $M$ bằng cách tìm véctơ $\mathbf{w}^{\ast} = (w_0^{\ast}, w_1^{\ast}, \dots, w_n^{\ast})$, trong đó
 
-- **A.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$
-- **B.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})$
-- **C.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
+- **A.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$
+- **B.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})$
+- **C.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
 
 ### Câu 34
 
@@ -354,7 +354,7 @@ Một mạng nơ-ron nhân tạo có thể được coi là một hàm phi tuy�
 
 ### Câu 36
 
-Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\|\mathbf{w}\|^2 + C\sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
+Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\lVert \mathbf{w} \rVert^2 + C\sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
 
 - **A.** tăng khả năng overfitting
 - **B.** giảm khả năng overfitting
@@ -751,7 +751,7 @@ Giả sử rằng chúng ta có một cơ sở dữ liệu trong đó mỗi giao
 
 *(Trang 39)*
 
-Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\|w\|^2 + C \sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
+Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\lVert w \rVert^2 + C \sum_i \xi_i$. Giảm giá trị của $C$ có thể dẫn đến
 
 - **A.** giảm khả năng overfitting
 - **B.** ít nhạy cảm với ngoại lai (outliers)
@@ -999,9 +999,9 @@ Your work needs to build a classifier that can classify a given email to be spam
 
 *(`Question #9f0a3e`)*
 
-The ordinary least squares (OLS) method learns a function $f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$ from a dataset of size $M$ by minimizing the loss $L = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2$. Consider the regularized loss $L_\lambda = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$, where $\lambda$ is a non-negative constant. Which of the following statement is WRONG?
+The ordinary least squares (OLS) method learns a function $f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$ from a dataset of size $M$ by minimizing the loss $L = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2$. Consider the regularized loss $L_\lambda = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$, where $\lambda$ is a non-negative constant. Which of the following statement is WRONG?
 
-> **Dịch:** Phương pháp bình phương tối thiểu thông thường (OLS) học một hàm $f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$ từ một tập dữ liệu có kích thước $M$ bằng cách cực tiểu hóa hàm mất mát $L = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2$. Xét hàm mất mát có điều chuẩn $L_\lambda = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$, với $\lambda$ là một hằng số không âm. Phát biểu nào sau đây là SAI?
+> **Dịch:** Phương pháp bình phương tối thiểu thông thường (OLS) học một hàm $f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$ từ một tập dữ liệu có kích thước $M$ bằng cách cực tiểu hóa hàm mất mát $L = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2$. Xét hàm mất mát có điều chuẩn $L_\lambda = \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \cdots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$, với $\lambda$ là một hằng số không âm. Phát biểu nào sau đây là SAI?
 
 - **A.** $\lambda$ can preserve the goodness of the solution of OLS  
   *→ $\lambda$ có thể bảo toàn độ tốt của nghiệm OLS*
@@ -1014,7 +1014,11 @@ The ordinary least squares (OLS) method learns a function $f(x) = w_0 + w_1 x_1 
 *(`Question #a9c1ae`)*
 
 What kind of models does the following regression model belong to?
-$$f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$$
+
+$$
+f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n
+$$
+
 where $w_0, w_1, \ldots, w_n$ are the regression coefficients
 
 > **Dịch:** Mô hình hồi quy sau đây thuộc loại mô hình nào? (với $w_0, w_1, \ldots, w_n$ là các hệ số hồi quy)
@@ -1399,9 +1403,9 @@ The K-means algorithm ...
 
 *(`Question #31c916`)*
 
-You want to cluster 7 points into 3 clusters using the k-Means clustering algorithm (with the Euclidean distance). Suppose after the first iteration, clusters C1, C2 and C3 contain the following two-dimensional points: C1 contains the 2 points $\{(0,6), (6,0)\}$, C2 contains the 3 points $\{(2,2), (4,4), (6,6)\}$, and C3 contains the 2 points $\{(5,5), (7,7)\}$. What are the cluster centers computed for these 3 clusters?
+You want to cluster 7 points into 3 clusters using the k-Means clustering algorithm (with the Euclidean distance). Suppose after the first iteration, clusters C1, C2 and C3 contain the following two-dimensional points: C1 contains the 2 points $\lbrace (0,6), (6,0) \rbrace$, C2 contains the 3 points $\lbrace (2,2), (4,4), (6,6) \rbrace$, and C3 contains the 2 points $\lbrace (5,5), (7,7) \rbrace$. What are the cluster centers computed for these 3 clusters?
 
-> **Dịch:** Bạn muốn phân cụm 7 điểm thành 3 cụm bằng thuật toán phân cụm k-Means (với khoảng cách Euclidean). Giả sử sau vòng lặp đầu tiên, các cụm C1, C2 và C3 chứa các điểm hai chiều sau: C1 gồm 2 điểm $\{(0,6), (6,0)\}$, C2 gồm 3 điểm $\{(2,2), (4,4), (6,6)\}$, và C3 gồm 2 điểm $\{(5,5), (7,7)\}$. Các tâm cụm được tính cho 3 cụm này là bao nhiêu?
+> **Dịch:** Bạn muốn phân cụm 7 điểm thành 3 cụm bằng thuật toán phân cụm k-Means (với khoảng cách Euclidean). Giả sử sau vòng lặp đầu tiên, các cụm C1, C2 và C3 chứa các điểm hai chiều sau: C1 gồm 2 điểm $\lbrace (0,6), (6,0) \rbrace$, C2 gồm 3 điểm $\lbrace (2,2), (4,4), (6,6) \rbrace$, và C3 gồm 2 điểm $\lbrace (5,5), (7,7) \rbrace$. Các tâm cụm được tính cho 3 cụm này là bao nhiêu?
 
 - **A.** C1: (3,3), C2: (4,4), C3: (6,6)
 - **B.** C1: (6,6), C2: (12,12), C3: (12,12)
@@ -1535,13 +1539,13 @@ Một máy học có thể *(Chọn một hoặc nhiều đáp án)*
 
 *(Chọn nhiều đáp án)*
 
-Xét một mô hình hồi quy tuyến tính. Sau khi cực tiểu hoá hàm lỗi thực nghiệm, ta sẽ thu được một hàm $f^*(x)$ mà có lỗi thực nghiệm là $0$. Phát biểu nào sau đây là SAI?
+Xét một mô hình hồi quy tuyến tính. Sau khi cực tiểu hoá hàm lỗi thực nghiệm, ta sẽ thu được một hàm $f^{\ast}(x)$ mà có lỗi thực nghiệm là $0$. Phát biểu nào sau đây là SAI?
 
-- **A.** $f^*(x)$ có khả năng tổng quát cao nhất trong lớp hàm dạng tuyến tính
-- **B.** $f^*(x)$ có thể bị overfitting
-- **C.** $f^*(x)$ có thể bị underfitting
-- **D.** $f^*(x)$ có thể có khả năng tổng quát hoá cao
-- **E.** $f^*(x)$ có thể có khả năng tổng quát hoá tệ
+- **A.** $f^{\ast}(x)$ có khả năng tổng quát cao nhất trong lớp hàm dạng tuyến tính
+- **B.** $f^{\ast}(x)$ có thể bị overfitting
+- **C.** $f^{\ast}(x)$ có thể bị underfitting
+- **D.** $f^{\ast}(x)$ có thể có khả năng tổng quát hoá cao
+- **E.** $f^{\ast}(x)$ có thể có khả năng tổng quát hoá tệ
 
 ### Câu 2
 
@@ -1659,7 +1663,7 @@ Với một cây quyết định học được, thì nhãn phân loại đối 
 
 ### Câu 14
 
-Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\|w\|^2 + C\sum_i \xi_i$. Giá trị nào của $C$ rất có thể dẫn đến quá khớp (overfitting)?
+Nhắc lại hàm mục tiêu của soft-margin SVM có dạng $\lVert w \rVert^2 + C\sum_i \xi_i$. Giá trị nào của $C$ rất có thể dẫn đến quá khớp (overfitting)?
 
 - **A.** $C = 0.001$
 - **B.** $C = 100$
@@ -1771,11 +1775,11 @@ K-means là
 
 ### Câu 24
 
-Phương pháp bình phương tối thiểu học một hàm $f(x) = w_0 + w_1 x_1 + \dots + w_n x_n$ từ một tập học có cỡ $M$ bằng cách tìm véctơ $\mathbf{w}^* = (w_0^*, w_1^*, \dots, w_n^*)$, trong đó
+Phương pháp bình phương tối thiểu học một hàm $f(x) = w_0 + w_1 x_1 + \dots + w_n x_n$ từ một tập học có cỡ $M$ bằng cách tìm véctơ $\mathbf{w}^{\ast} = (w_0^{\ast}, w_1^{\ast}, \dots, w_n^{\ast})$, trong đó
 
-- **A.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})$
-- **B.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
-- **C.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \|\mathbf{w}\|_2^2$
+- **A.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})$
+- **B.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
+- **C.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2 + \lambda \lVert \mathbf{w} \rVert_2^2$
 
 ### Câu 25
 
@@ -1939,9 +1943,11 @@ Cho tập dữ liệu gồm các điểm dữ liệu sau: $A = (0; 2)$, $B = (0;
 
 Cho bộ dữ liệu học máy có giám sát gồm giá trị thuộc tính và nhãn `(att, label)` như sau:
 
-$$D = \{(1.75, Y);\ (1.71, Y);\ (1.68, Y);\ (1.72, Y);\ (1.77, Y);\ (1.74, N);\ (1.80, N);\ (1.85, N);\ (1.65, N);\ (1.91, N)\}$$
+$$
+D = \lbrace (1.75, Y);\ (1.71, Y);\ (1.68, Y);\ (1.72, Y);\ (1.77, Y);\ (1.74, N);\ (1.80, N);\ (1.85, N);\ (1.65, N);\ (1.91, N) \rbrace
+$$
 
-Giả thiết thuộc tính trên tuân theo phân bố chuẩn $N(\mu, \sigma)$. Hãy ước lượng độ lệch chuẩn tối ưu? Biết rằng tập nhãn $\text{label} = \{Y, N\}$ và độ lệch chuẩn làm tròn 3 số phần thập phân.
+Giả thiết thuộc tính trên tuân theo phân bố chuẩn $N(\mu, \sigma)$. Hãy ước lượng độ lệch chuẩn tối ưu? Biết rằng tập nhãn $\text{label} = \lbrace Y, N \rbrace$ và độ lệch chuẩn làm tròn 3 số phần thập phân.
 
 **Trả lời:** …………………………
 
@@ -1951,11 +1957,15 @@ Giả thiết thuộc tính trên tuân theo phân bố chuẩn $N(\mu, \sigma)$
 
 Cho một tập huấn luyện:
 
-$$D = \{(1, -2);\ (1.02, -0.17);\ (3, 1.61);\ (-2.5, -2);\ (1.44, 0.1);\ (5, 3.36)\}$$
+$$
+D = \lbrace (1, -2);\ (1.02, -0.17);\ (3, 1.61);\ (-2.5, -2);\ (1.44, 0.1);\ (5, 3.36) \rbrace
+$$
 
 Sau khi dùng phương pháp bình phương tối thiểu (OLS) để huấn luyện một mô hình tuyến tính thì đạt được giá trị tối ưu nằm trong khoảng giá trị nào, biết hàm dự đoán tuyến tính có công thức:
 
-$$f(x) = w_0 + w_1 x$$
+$$
+f(x) = w_0 + w_1 x
+$$
 
 - **A.** $w_0 \in [3, 4.5];\ w_1 \in [1, 2]$
 - **B.** $w_0 \in [0.4, 0.6];\ w_1 \in [0.6, 0.7]$
@@ -2041,10 +2051,15 @@ Hold-out có phải là một phương pháp để tiền xử lý và hiểu d�
 
 Cho bộ dữ liệu học máy có giám sát gồm cặp dữ liệu hai chiều thuộc tính số thực và nhãn `([att1, att2], label)` như sau:
 
-$$D = \{([1.75, 1.80], +1);\ ([1.71, 1.68], +1);\ ([1.68, 1.85], +1);\ ([1.72, 1.71], +1);\ ([1.77, 1.68], +1);$$
-$$([1.74, 1.65], -1);\ ([1.80, 1.85], -1);\ ([1.85, 1.5], -1);\ ([1.65, 1.76], -1);\ ([1.91, 1.65], -1)\}$$
+$$
+D = \lbrace ([1.75, 1.80], +1);\ ([1.71, 1.68], +1);\ ([1.68, 1.85], +1);\ ([1.72, 1.71], +1);\ ([1.77, 1.68], +1);
+$$
 
-Hãy cho biết nhãn của lớp dự đoán K-láng giềng gần nhất với $K = 3$ sử dụng khoảng cách Manhattan với mẫu kiểm tra $z = [1.70, 1.75]$? Biết rằng tập nhãn $\text{label} = \{+1, -1\}$.
+$$
+([1.74, 1.65], -1);\ ([1.80, 1.85], -1);\ ([1.85, 1.5], -1);\ ([1.65, 1.76], -1);\ ([1.91, 1.65], -1) \rbrace
+$$
+
+Hãy cho biết nhãn của lớp dự đoán K-láng giềng gần nhất với $K = 3$ sử dụng khoảng cách Manhattan với mẫu kiểm tra $z = [1.70, 1.75]$? Biết rằng tập nhãn $\text{label} = \lbrace +1, -1 \rbrace$.
 
 **Trả lời:** …………………………
 
@@ -2065,9 +2080,11 @@ Học máy (Machine Learning) cung cấp các phương pháp để phân tích d
 
 Cho tập dữ liệu học máy có giám sát gồm các cặp giá trị thuộc tính số thực và nhãn `(att, label)` như sau:
 
-$$D = \{(1.75, Y);\ (1.71, Y);\ (1.68, Y);\ (1.72, Y);\ (1.77, Y);\ (1.74, N);\ (1.80, N);\ (1.85, N);\ (1.65, N);\ (1.91, N)\}$$
+$$
+D = \lbrace (1.75, Y);\ (1.71, Y);\ (1.68, Y);\ (1.72, Y);\ (1.77, Y);\ (1.74, N);\ (1.80, N);\ (1.85, N);\ (1.65, N);\ (1.91, N) \rbrace
+$$
 
-Hãy cho biết có bao nhiêu giá trị định danh sau khi rời rạc hóa thuộc tính trên? Biết rằng tập nhãn $\text{label} = \{Y, N\}$.
+Hãy cho biết có bao nhiêu giá trị định danh sau khi rời rạc hóa thuộc tính trên? Biết rằng tập nhãn $\text{label} = \lbrace Y, N \rbrace$.
 
 **Trả lời:** …………………………
 
@@ -2234,11 +2251,15 @@ Hãy chọn phát biểu đúng về Kém khớp (Underfitting).
 
 Cho tập dữ liệu huấn luyện như sau dành cho bài toán hồi quy phi tuyến (Ridge Regression) với siêu tham số $\lambda = 0.4$:
 
-$$D = \{(3, 4);\ (4, 3);\ (1, 2);\ (5, 1)\}$$
+$$
+D = \lbrace (3, 4);\ (4, 3);\ (1, 2);\ (5, 1) \rbrace
+$$
 
 Với hàm dự đoán bậc 1:
 
-$$f(x) = mx + n$$
+$$
+f(x) = mx + n
+$$
 
 Hãy cho biết giá trị bình phương lỗi nhỏ nhất trên tập $D$ có gồm cả đại lượng hiệu chỉnh là? Làm tròn 3 số phần thập phân.
 
@@ -2351,7 +2372,9 @@ Bước "Data understanding" trong một quy trình học máy hoặc khai phá 
 
 Mô hình hồi quy sau đây thuộc lớp nào?
 
-$$f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$$
+$$
+f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n
+$$
 
 - **A.** Mô hình đa thức
 - **B.** Mô hình trộn nhiều phân bố
@@ -2366,11 +2389,15 @@ $$f(x) = w_0 + w_1 x_1 + \cdots + w_n x_n$$
 
 Cho bộ dữ liệu học như sau dành cho bài toán hồi quy tuyến tính:
 
-$$D = \{(5, 1);\ (3, 4);\ (4, 3);\ (1, 2)\}$$
+$$
+D = \lbrace (5, 1);\ (3, 4);\ (4, 3);\ (1, 2) \rbrace
+$$
 
 Với hàm dự đoán bậc 1:
 
-$$f(x) = mx + n$$
+$$
+f(x) = mx + n
+$$
 
 Hãy cho biết giá trị bình phương lỗi nhỏ nhất trên $D$ là? Làm tròn 3 số phần thập phân.
 

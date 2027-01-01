@@ -85,9 +85,9 @@ Information Gain có xu hướng thiên vị các thuộc tính định danh có
 
 ### Câu 6
 
-**B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i - \mathbf{m}_{z_i}\|^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
+**B.** Chọn kết quả mà $\frac{1}{N} \sum_{i=1}^N \lVert \mathbf{x}_i - \mathbf{m}_{z_i} \rVert^2$ đạt giá trị nhỏ nhất trong 50 lần, với $\mathbf{m}_{z_i}$ là tâm cụm mà $\mathbf{x}_i$ được gán vào.
 
-K-means tối ưu hàm mục tiêu không lồi (độ méo / trung bình bình phương khoảng cách tới tâm cụm $J = \frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i - \mathbf{m}_{z_i}\|^2$) nên dễ rơi vào cực tiểu cục bộ tùy thuộc điểm khởi tạo. Khi chạy 50 lần khởi tạo ngẫu nhiên độc lập, ta chọn nghiệm cho giá trị hàm mục tiêu nhỏ nhất.
+K-means tối ưu hàm mục tiêu không lồi (độ méo / trung bình bình phương khoảng cách tới tâm cụm $J = \frac{1}{N} \sum_{i=1}^N \lVert \mathbf{x}_i - \mathbf{m}_{z_i} \rVert^2$) nên dễ rơi vào cực tiểu cục bộ tùy thuộc điểm khởi tạo. Khi chạy 50 lần khởi tạo ngẫu nhiên độc lập, ta chọn nghiệm cho giá trị hàm mục tiêu nhỏ nhất.
 
 ### Câu 7
 
@@ -110,7 +110,7 @@ Phương pháp bình phương tối thiểu (Ordinary Least Squares) tìm véct�
 - **A (SAI):** Nếu không có vector hỗ trợ nào thì mọi nhân tử Lagrange $\alpha_i = 0 \implies \mathbf{w} = \sum_i \alpha_i y_i \mathbf{x}_i = \mathbf{0}$, không tạo thành siêu phẳng phân tách hợp lệ (với dữ liệu có cả 2 lớp luôn có ít nhất 2 vector hỗ trợ).
 - **B (Đúng):** Trong soft-margin SVM, $C$ điều chỉnh độ rộng lề và mức phạt sai số; giảm $C$ thường làm lề rộng hơn và tăng số vector hỗ trợ.
 - **C (Đúng) và E (SAI):** Số lượng vector hỗ trợ $N_{\text{SV}}$ thỏa mãn $2 \le N_{\text{SV}} \le m$ và trong soft-margin SVM mọi điểm nằm trong lề hoặc bị phân loại sai đều là vector hỗ trợ, nên khi kích thước tập học $m$ tăng thì $N_{\text{SV}}$ phụ thuộc vào $m$ (tăng tuyến tính theo $m$ nếu dữ liệu có nhiễu/chồng lấn). Do đó phát biểu **E** ("độc lập với $m$") là **SAI**. *(Lưu ý: PDF khoanh C thay vì E là không chính xác.)*
-- **D (SAI):** Giả sử $(\mathbf{w}, b)$ dự đoán sai toàn bộ $m$ mẫu huấn luyện, tức $y_i(\mathbf{w}^T\mathbf{x}_i + b) < 0 \implies \xi_i > 1$ với mọi $i$. Khi đó giá trị hàm mục tiêu $\frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn nghiêm ngặt nghiệm tầm thường $(\mathbf{0}, 0, \mathbf{1})$ có giá trị $Cm$ (và lớn hơn cả nghiệm đảo dấu $(-\mathbf{w}, -b)$). Do đó SVM tối ưu không thể phân loại sai toàn bộ tập huấn luyện.
+- **D (SAI):** Giả sử $(\mathbf{w}, b)$ dự đoán sai toàn bộ $m$ mẫu huấn luyện, tức $y_i(\mathbf{w}^T\mathbf{x}_i + b) < 0 \implies \xi_i > 1$ với mọi $i$. Khi đó giá trị hàm mục tiêu $\frac{1}{2}\lVert \mathbf{w} \rVert^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn nghiêm ngặt nghiệm tầm thường $(\mathbf{0}, 0, \mathbf{1})$ có giá trị $Cm$ (và lớn hơn cả nghiệm đảo dấu $(-\mathbf{w}, -b)$). Do đó SVM tối ưu không thể phân loại sai toàn bộ tập huấn luyện.
 
 ### Câu 10
 
@@ -157,7 +157,7 @@ Lỗi huấn luyện thấp nhưng lỗi kiểm thử trên dữ liệu mới ca
 
 Trong hồi quy Ridge:
 
-- Khi $\lambda \to +\infty$, thành phần phạt $\lambda \|\mathbf{w}\|_2^2$ chi phối buộc $\mathbf{w}^* \to \mathbf{0}$, mô hình quá đơn giản nên có xu hướng **underfitting** (**A đúng**).
+- Khi $\lambda \to +\infty$, thành phần phạt $\lambda \lVert \mathbf{w} \rVert_2^2$ chi phối buộc $\mathbf{w}^{\ast} \to \mathbf{0}$, mô hình quá đơn giản nên có xu hướng **underfitting** (**A đúng**).
 - Khi $\lambda \to 0$, thành phần điều chuẩn biến mất, mô hình quay về bình phương tối thiểu không điều chuẩn nên dễ bị **overfitting** (**E đúng**).
 
 ### Câu 16
@@ -183,7 +183,7 @@ Tính khoảng cách Euclid $d = \sqrt{(x_1 - 1)^2 + (x_2 - 1)^2}$ từ điểm 
 | $(1, -1)$ | $c_2$ | $4$ | $2$ | Có (hạng 6–7) |
 | $(2, 3)$ | $c_1$ | $5$ | $\sqrt{5} \approx 2{,}236$ | Không (hạng 8) |
 
-Trong 7 láng giềng gần nhất có **4 điểm lớp $c_2$** và **3 điểm lớp $c_1$**. Theo biểu quyết đa số, nhãn dự đoán là **$c_2$**.
+Trong 7 láng giềng gần nhất có **4 điểm lớp $c_2$** và **3 điểm lớp $c_1$**. Theo biểu quyết đa số, nhãn dự đoán là $\mathbf{c_2}$.
 
 ### Câu 18
 
@@ -280,22 +280,22 @@ Rời rạc hóa dữ liệu (data discretization) là kỹ thuật tiền xử 
 
 ### Câu 32
 
-**B.** $\{i1, i2, i4\}$
+**B.** $\lbrace i1, i2, i4 \rbrace$
 
 Với ngưỡng `support count` $= 6$:
 
-- Các 2-itemsets thường xuyên ($L_2$): $\{i1, i2\}$ (6), $\{i1, i3\}$ (7), $\{i2, i3\}$ (6), $\{i2, i4\}$ (9), $\{i3, i4\}$ (6).
-- 2-itemset **không thường xuyên**: $\{i1, i4\}$ (count $= 4 < 6$).
+- Các 2-itemsets thường xuyên ($L_2$): $\lbrace i1, i2 \rbrace$ (6), $\lbrace i1, i3 \rbrace$ (7), $\lbrace i2, i3 \rbrace$ (6), $\lbrace i2, i4 \rbrace$ (9), $\lbrace i3, i4 \rbrace$ (6).
+- 2-itemset **không thường xuyên**: $\lbrace i1, i4 \rbrace$ (count $= 4 < 6$).
 
 Theo tính chất Apriori (anti-monotonicity), mọi tập cha chứa tập không thường xuyên thì chắc chắn không thường xuyên:
 
-- $\{i1, i2, i4\}$ chứa tập con $\{i1, i4\}$ không thường xuyên $\implies$ **chắc chắn không phải tập mục thường xuyên** (**B**).
-- $\{i2, i3, i4\}$ có cả 3 tập con cỡ 2 ($\{i2,i3\}, \{i2,i4\}, \{i3,i4\}$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
-- $\{i1, i2, i3\}$ có cả 3 tập con cỡ 2 ($\{i1,i2\}, \{i1,i3\}, \{i2,i3\}$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
+- $\lbrace i1, i2, i4 \rbrace$ chứa tập con $\lbrace i1, i4 \rbrace$ không thường xuyên $\implies$ **chắc chắn không phải tập mục thường xuyên** (**B**).
+- $\lbrace i2, i3, i4 \rbrace$ có cả 3 tập con cỡ 2 ($\lbrace i2,i3 \rbrace, \lbrace i2,i4 \rbrace, \lbrace i3,i4 \rbrace$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
+- $\lbrace i1, i2, i3 \rbrace$ có cả 3 tập con cỡ 2 ($\lbrace i1,i2 \rbrace, \lbrace i1,i3 \rbrace, \lbrace i2,i3 \rbrace$) đều $\ge 6$ nên vẫn là ứng viên có thể thường xuyên.
 
 ### Câu 33
 
-**C.** $\mathbf{w}^* = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
+**C.** $\mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \sum_{i=1}^M (y_i - w_0 - w_1 x_{i1} - \dots - w_n x_{in})^2$
 
 Phương pháp bình phương tối thiểu (OLS) cực tiểu hóa tổng bình phương sai số giữa giá trị thực $y_i$ và giá trị dự đoán $f(\mathbf{x}_i)$. (A là hồi quy Ridge có thêm điều chuẩn $L_2$; B thiếu bình phương nên sai số âm dương triệt tiêu và hàm không có cực tiểu hữu hạn).
 
@@ -315,7 +315,7 @@ Xét một mạng nơ-ron nhiều tầng (MLP) có hàm kích hoạt phi tuyến
 
 **B.** giảm khả năng overfitting
 
-Trong hàm mục tiêu $\|\mathbf{w}\|^2 + C\sum_i \xi_i$, tham số $C$ đóng vai trò nghịch đảo của hệ số điều chuẩn ($\lambda \propto 1/C$): giảm $C$ giúp tăng trọng số của thành phần cực đại hóa lề $\|\mathbf{w}\|^2$ (cho lề **rộng hơn**, nên D sai), tăng mức độ điều chuẩn và do đó **giảm khả năng overfitting** (**B**, đối lập trực tiếp với A).
+Trong hàm mục tiêu $\lVert \mathbf{w} \rVert^2 + C\sum_i \xi_i$, tham số $C$ đóng vai trò nghịch đảo của hệ số điều chuẩn ($\lambda \propto 1/C$): giảm $C$ giúp tăng trọng số của thành phần cực đại hóa lề $\lVert \mathbf{w} \rVert^2$ (cho lề **rộng hơn**, nên D sai), tăng mức độ điều chuẩn và do đó **giảm khả năng overfitting** (**B**, đối lập trực tiếp với A).
 
 > *Ghi chú chuyên môn:* Trong đề gốc Moodle, câu này đặt ở dạng chọn 1 đáp án (`Select one`), tuy nhiên về mặt toán học việc giảm $C$ đồng thời làm nghiệm đối ngẫu bị chặn bởi $0 \le \alpha_i \le C$ nên cũng khiến mô hình **ít nhạy cảm hơn với ngoại lai (C)**. Nếu buộc chọn 1 đáp án duy nhất, chọn **B** là đáp án chuẩn trọng tâm (cặp đối lập trực tiếp với A).
 

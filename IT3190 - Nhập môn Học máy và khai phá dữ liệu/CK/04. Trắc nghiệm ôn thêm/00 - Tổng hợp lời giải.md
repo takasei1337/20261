@@ -1072,7 +1072,10 @@ Trong mạng nơ-ron tích chập (CNN), các hình ảnh trực quan hóa bộ 
 **A.** 76%
 
 Áp dụng hàm Softmax với đầu vào $(10, 8, 3)$:
-$$\sigma(10) - \sigma(8) = \frac{e^{10} - e^{8}}{e^{10} + e^{8} + e^{3}} \approx \frac{22026.47 - 2980.96}{25027.51} \approx 0.761 \approx 76\%.$$
+
+$$
+\sigma(10) - \sigma(8) = \frac{e^{10} - e^{8}}{e^{10} + e^{8} + e^{3}} \approx \frac{22026.47 - 2980.96}{25027.51} \approx 0.761 \approx 76\%.
+$$
 
 #### Câu 67
 **D.** Imputation

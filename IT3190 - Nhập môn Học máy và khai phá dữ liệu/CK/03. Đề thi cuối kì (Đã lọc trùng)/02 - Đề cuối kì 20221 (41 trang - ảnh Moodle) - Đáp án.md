@@ -109,20 +109,35 @@ Trong hard-margin SVM cho dữ liệu phân tách tuyến tính, mọi điểm t
 Tập dữ liệu có $N = 10$ mẫu gồm $6$ mẫu `Yes` và $4$ mẫu `No`.
 
 - Entropy của tập gốc $S$:
-  $$H(S) = -\frac{6}{10}\log_2\frac{6}{10} - \frac{4}{10}\log_2\frac{4}{10} \approx 0.9710$$
+
+$$
+H(S) = -\frac{6}{10}\log_2\frac{6}{10} - \frac{4}{10}\log_2\frac{4}{10} \approx 0.9710
+$$
 
 - Xét thuộc tính **Age**:
   - `Young` ($4$ mẫu: $2$ Yes, $2$ No): $H = 1.0000$
   - `Medium` ($2$ mẫu: $2$ Yes, $0$ No): $H = 0.0000$
   - `Old` ($4$ mẫu: $2$ Yes, $2$ No): $H = 1.0000$
-  $$H(S \mid \text{Age}) = \frac{4}{10}\cdot 1 + \frac{2}{10}\cdot 0 + \frac{4}{10}\cdot 1 = 0.8000$$
-  $$\text{IG}(\text{Age}) = H(S) - H(S \mid \text{Age}) \approx 0.9710 - 0.8000 = 0.1710$$
+
+$$
+H(S \mid \text{Age}) = \frac{4}{10}\cdot 1 + \frac{2}{10}\cdot 0 + \frac{4}{10}\cdot 1 = 0.8000
+$$
+
+$$
+\text{IG}(\text{Age}) = H(S) - H(S \mid \text{Age}) \approx 0.9710 - 0.8000 = 0.1710
+$$
 
 - Xét thuộc tính **Income**:
   - `High` ($5$ mẫu: $5$ Yes, $0$ No): $H = 0.0000$
   - `Low` ($5$ mẫu: $1$ Yes, $4$ No): $H = -\frac{1}{5}\log_2\frac{1}{5} - \frac{4}{5}\log_2\frac{4}{5} \approx 0.7219$
-  $$H(S \mid \text{Income}) = \frac{5}{10}\cdot 0 + \frac{5}{10}\cdot 0.7219 \approx 0.3610$$
-  $$\text{IG}(\text{Income}) = H(S) - H(S \mid \text{Income}) \approx 0.9710 - 0.3610 = 0.6100$$
+
+$$
+H(S \mid \text{Income}) = \frac{5}{10}\cdot 0 + \frac{5}{10}\cdot 0.7219 \approx 0.3610
+$$
+
+$$
+\text{IG}(\text{Income}) = H(S) - H(S \mid \text{Income}) \approx 0.9710 - 0.3610 = 0.6100
+$$
 
 Vì $\text{IG}(\text{Income}) \approx 0.6100 > \text{IG}(\text{Age}) \approx 0.1710$, ID3 chọn **Income** làm thuộc tính kiểm tra tại nút gốc.
 
@@ -132,7 +147,7 @@ Vì $\text{IG}(\text{Income}) \approx 0.6100 > \text{IG}(\text{Age}) \approx 0.1
 
 Đề hỏi các phát biểu **SAI**:
 
-- **A (SAI):** K-means **có** sử dụng hàm lỗi/mục tiêu là tổng bình phương khoảng cách nội cụm $\sum_{k=1}^K \sum_{x \in C_k} \|x - \mu_k\|^2$, và vẫn có thể bị quá khớp khi chọn số cụm $K$ quá lớn (chẳng hạn $K = n$ cho lỗi huấn luyện bằng $0$).
+- **A (SAI):** K-means **có** sử dụng hàm lỗi/mục tiêu là tổng bình phương khoảng cách nội cụm $\sum_{k=1}^K \sum_{x \in C_k} \lVert x - \mu_k \rVert^2$, và vẫn có thể bị quá khớp khi chọn số cụm $K$ quá lớn (chẳng hạn $K = n$ cho lỗi huấn luyện bằng $0$).
 - **B (ĐÚNG):** K-means nhạy cảm với khởi tạo tâm cụm ban đầu nên các lần chạy khác nhau có thể hội tụ tới cực tiểu địa phương khác nhau.
 - **C (ĐÚNG):** Độ đo khoảng cách ảnh hưởng trực tiếp tới việc gán điểm vào cụm và hình dạng cụm thu được.
 - **D (ĐÚNG):** Khi tăng $K$, các tâm cụm chia nhỏ không gian tốt hơn nên lỗi huấn luyện (SSE) giảm dần.
@@ -151,7 +166,7 @@ Giảm chiều dữ liệu (PCA, SVD, chọn lọc đặc trưng...) thường �
 Đề hỏi các phát biểu **SAI** với SVM tuyến tính trên tập huấn luyện kích thước $m$:
 
 - **A (SAI):** Số lượng vector hỗ trợ **không** độc lập với kích thước tập huấn luyện $m$; luôn có $\#\text{SV} \le m$, và đặc biệt trong soft-margin SVM với dữ liệu không phân tách hoàn toàn, số vector hỗ trợ có xu hướng tăng theo $m$ (tỉ lệ với số mẫu nằm trong hoặc vi phạm lề).
-- **B (SAI):** Bộ phân loại SVM tối ưu không thể dự đoán sai toàn bộ tập huấn luyện. Nếu $(w, b)$ dự đoán sai mọi mẫu thì $\xi_i > 1$ với mọi $i$, dẫn tới hàm mục tiêu $\|w\|^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn hẳn nghiệm tầm thường $w = 0, b = 0$ (có giá trị mục tiêu bằng $Cm$), mâu thuẫn tính tối ưu.
+- **B (SAI):** Bộ phân loại SVM tối ưu không thể dự đoán sai toàn bộ tập huấn luyện. Nếu $(w, b)$ dự đoán sai mọi mẫu thì $\xi_i > 1$ với mọi $i$, dẫn tới hàm mục tiêu $\lVert w \rVert^2 + C\sum_{i=1}^m \xi_i > Cm$, lớn hơn hẳn nghiệm tầm thường $w = 0, b = 0$ (có giá trị mục tiêu bằng $Cm$), mâu thuẫn tính tối ưu.
 - **C (ĐÚNG):** Số lượng vector hỗ trợ phụ thuộc vào $m$ (và phân bố các mẫu gần lề).
 - **D (ĐÚNG):** Hằng số phạt $C$ điều chỉnh độ rộng lề và mức độ cho phép vi phạm lề, nên ảnh hưởng trực tiếp đến số lượng vector hỗ trợ.
 - **E (SAI):** Nếu không có vector hỗ trợ nào ($\alpha_i = 0, \forall i$) thì $w = \sum_{i=1}^m \alpha_i y_i x_i = 0$; khi đó với tập dữ liệu có đủ 2 lớp và $C > 0$, chắc chắn tồn tại mẫu có $\xi_i > 0$ kéo theo $\alpha_i = C > 0$ (mâu thuẫn). Do đó luôn tồn tại ít nhất 2 vector hỗ trợ.
@@ -215,7 +230,10 @@ Từ ma trận nhầm lẫn:
 - Tổng số mẫu: $N = 6954 + 46 + 412 + 2588 = 10000$
 
 Độ chính xác (*Accuracy*) là tỷ lệ số mẫu dự đoán đúng (nằm trên đường chéo chính) trên tổng số mẫu:
-$$\text{Accuracy} = \frac{TP + TN}{N} = \frac{6954 + 2588}{10000} = \frac{9542}{10000} = 0.9542 \text{ (hay } 95.42\%\text{)}$$
+
+$$
+\text{Accuracy} = \frac{TP + TN}{N} = \frac{6954 + 2588}{10000} = \frac{9542}{10000} = 0.9542 \text{ (hay } 95.42\%\text{)}
+$$
 
 ### Câu 27
 
@@ -227,8 +245,8 @@ Thuật toán Apriori kinh điển chỉ xét sự **có mặt hay không** (d�
 
 **A. giảm khả năng overfitting** hoặc **B. ít nhạy cảm với ngoại lai (outliers)** *(cả hai đều đúng về mặt lý thuyết; dấu tích tay trong ảnh chọn **B**)*
 
-Trong hàm mục tiêu $\min \|w\|^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát mức phạt cho các mẫu vi phạm lề:
-- Khi **giảm $C$**, mức phạt vi phạm lề giảm xuống, mô hình ưu tiên tối thiểu hóa $\|w\|^2$ để mở rộng lề (do đó C *"lề nhỏ hơn"* và D *"tăng khả năng overfitting"* đều **sai**).
+Trong hàm mục tiêu $\min \lVert w \rVert^2 + C \sum_i \xi_i$, tham số $C$ kiểm soát mức phạt cho các mẫu vi phạm lề:
+- Khi **giảm $C$**, mức phạt vi phạm lề giảm xuống, mô hình ưu tiên tối thiểu hóa $\lVert w \rVert^2$ để mở rộng lề (do đó C *"lề nhỏ hơn"* và D *"tăng khả năng overfitting"* đều **sai**).
 - Lề rộng hơn và chấp nhận nhiều sai số/vi phạm lề hơn giúp mô hình có độ điều chuẩn mạnh hơn (**giảm khả năng overfitting — A đúng**) đồng thời không bị kéo lệch bởi các điểm nhiễu/ngoại lai (**ít nhạy cảm với ngoại lai — B đúng**).
 
 *(Ghi chú: Đề Moodle gốc để dạng chọn 1 đáp án nhưng đồng thời xuất hiện cả hai hệ quả đúng A và B; nếu đối chiếu theo dấu tích trong ảnh chụp thì chọn B.)*
